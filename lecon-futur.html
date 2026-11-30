@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leçon : le futur de être, avoir, faire – Le Défi du Temps</title>
+<link rel="stylesheet" href="css/style.css?v=20261130a">
+</head>
+<body>
+<div class="wrap">
+<div id="shell"></div>
+<main id="main">
+ <span class="sec">Partie 1 · Leçon</span>
+ <h1 style="color:var(--futur)">🚀 Le futur : être, avoir, faire</h1>
+
+ <h2>1. Je découvre</h2>
+ <p>Le <b>futur</b> sert à parler de ce qui <u>va arriver</u> : demain, bientôt, plus tard, l'année prochaine.</p>
+ <div class="chips" style="margin:10px 0">
+  <div class="chip" style="background:#5B6472">passé<small>hier : j'ai joué</small></div>
+  <div class="chip" style="background:var(--annee)">présent<small>maintenant : je joue</small></div>
+  <div class="chip" style="background:var(--futur)">futur<small>demain : je jouerai</small></div>
+ </div>
+ <p class="hint">Les petits mots qui annoncent le futur : <b>demain</b>, <b>bientôt</b>, <b>plus tard</b>, <b>dans une semaine</b>, <b>l'année prochaine</b>.</p>
+ <p>Trois verbes sont <b>très importants</b> : <b>être</b>, <b>avoir</b> et <b>faire</b>. Touche une forme pour l'écouter 🔊</p>
+ <div id="vcards"></div>
+
+ <h2>2. Mes astuces</h2>
+ <div class="tip"><b class="t">🎯 Les terminaisons qui ne changent jamais :</b> <span class="k">-ai</span> · <span class="k">-as</span> · <span class="k">-a</span> · <span class="k">-ons</span> · <span class="k">-ez</span> · <span class="k">-ont</span>. Tu les retrouves pour <u>tous</u> les verbes au futur !</div>
+ <div class="tip"><b class="t">🔑 Le début du mot (le radical) :</b> être → <span class="k">ser-</span> · avoir → <span class="k">aur-</span> · faire → <span class="k">fer-</span>. Radical + terminaison : <span class="k">ser</span>+<span class="k">ai</span> = serai · <span class="k">aur</span>+<span class="k">ons</span> = aurons · <span class="k">fer</span>+<span class="k">ez</span> = ferez.</div>
+ <div class="tip"><b class="t">⚠️ Attention à « faire » :</b> au futur, on écrit <span class="k">fe</span>rai, pas « fai ». On ne dit pas « je faiserai » !</div>
+ <div class="tip"><b class="t">✍️ Pense à l'apostrophe :</b> <span class="k">j'</span>aurai (je + aurai). Et au pluriel : « ils <b>seront</b> », « ils <b>auront</b> », « ils <b>feront</b> » finissent par <b>-ont</b>.</div>
+
+ <div class="card" style="margin-top:14px">
+  <h3>🛠️ Le conjugueur magique</h3>
+  <p>Choisis un verbe et une personne : <b>Demain…</b></p>
+  <div class="row"><select id="sv" aria-label="Verbe"></select> <select id="sp" aria-label="Personne"></select></div>
+  <div class="conv" id="cj" style="color:var(--futur);font-size:1.8rem"></div>
+  <p style="text-align:center"><button class="btn" id="cs">🔊 Écouter</button></p>
+ </div>
+
+ <h2>3. Je m'entraîne à écrire <span class="hint">(sans note)</span></h2>
+ <p>Méthode <b>Regarde – Cache – Écris – Vérifie</b>. D'abord <b>être</b> :</p>
+ <div class="cc" data-sep=";" data-words="je serai;tu seras;il sera;nous serons;vous serez;ils seront"></div>
+ <p style="margin-top:16px">Puis <b>avoir</b> :</p>
+ <div class="cc" data-sep=";" data-words="j'aurai;tu auras;il aura;nous aurons;vous aurez;ils auront"></div>
+ <p style="margin-top:16px">Et <b>faire</b> :</p>
+ <div class="cc" data-sep=";" data-words="je ferai;tu feras;il fera;nous ferons;vous ferez;ils feront"></div>
+
+ <div class="retiens"><h3>✅ Je retiens</h3><ul>
+  <li>Le futur parle de ce qui <b>va arriver</b> : demain, bientôt, plus tard.</li>
+  <li><b>être</b> : je <b>serai</b>, tu <b>seras</b>, il <b>sera</b>, nous <b>serons</b>, vous <b>serez</b>, ils <b>seront</b></li>
+  <li><b>avoir</b> : j'<b>aurai</b>, tu <b>auras</b>, il <b>aura</b>, nous <b>aurons</b>, vous <b>aurez</b>, ils <b>auront</b></li>
+  <li><b>faire</b> : je <b>ferai</b>, tu <b>feras</b>, il <b>fera</b>, nous <b>ferons</b>, vous <b>ferez</b>, ils <b>feront</b></li>
+  <li>Terminaisons : <b>-ai, -as, -a, -ons, -ez, -ont</b>.</li></ul></div>
+
+ <h2>4. Je vérifie que j'ai compris <span class="hint">(touche la question)</span></h2>
+ <div class="qa"><button aria-expanded="false">Demain, nous ___ (être) en vacances. Quelle forme ?</button><div class="ans" hidden>Nous serons.</div></div>
+ <div class="qa"><button aria-expanded="false">Demain, j'___ (avoir) dix ans. Quelle forme ?</button><div class="ans" hidden>J'aurai.</div></div>
+ <div class="qa"><button aria-expanded="false">Samedi, ils ___ (faire) un gâteau. Quelle forme ?</button><div class="ans" hidden>Ils feront.</div></div>
+ <div class="qa"><button aria-expanded="false">« Tu auras un cadeau » : passé, présent ou futur ?</button><div class="ans" hidden>Futur : on parle de ce qui va arriver.</div></div>
+
+ <div class="card" style="margin-top:22px;text-align:center"><h3>Tu te sens prêt ?</h3><a class="btn big" href="evaluations.html#futur">📝 Passer l'évaluation du futur</a></div>
+ <p class="row" style="margin-top:14px"><a class="btn alt" href="lecon-mois.html">← Les mois</a><a class="btn blue" href="lecons.html">Toutes les leçons →</a></p>
+</main>
+<footer>Le Défi du Temps · soutien scolaire CE2</footer>
+</div>
+<script src="js/common.js?v=20261130a"></script>
+<script>
+shell("lecons","Voyage dans le temps : demain, tout change !");
+const VC={etre:"var(--jours)",avoir:"var(--mois)",faire:"var(--annee)"};
+$("#vcards").innerHTML=Object.keys(FUT).map(v=>{const F=FUT[v];
+ const rows=[0,1,2,3,4,5].map(i=>{const pers=["je","tu","il / elle / on","nous","vous","ils / elles"][i];
+  const lead=i===0?(v==="avoir"?"j'":"je "):pers+" ";
+  const say=i===0?lead:i===2?"il ":i===5?"ils ":lead;
+  return `<tr><td>${lead}${F.p[i]}</td><td><button class="chip" style="background:${VC[v]};min-height:44px" data-speak="${say}${F.f[i]}">🔊 ${lead}<b>${F.f[i]}</b></button></td></tr>`}).join("");
+ return `<div class="card" style="margin:12px 0;border-top:12px solid ${VC[v]}"><h3 style="margin-top:0;color:${VC[v]}">Le verbe « ${F.inf} »</h3><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Présent (aujourd'hui)</th><th style="text-align:left">Futur (demain)</th></tr>${rows}</table></div>`}).join("");
+$("#sv").innerHTML=Object.keys(FUT).map(v=>`<option value="${v}">${FUT[v].inf}</option>`).join("");
+$("#sp").innerHTML=PERS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+$("#sp").value=5;
+function cj(){const v=$("#sv").value,p=PERS[+$("#sp").value];const t="Demain, "+subj(v,p)+FUT[v].f[p[2]]+" "+FUT[v].ctx+".";$("#cj").textContent=t;return t}
+$("#sv").onchange=$("#sp").onchange=cj;cj();$("#cs").onclick=()=>speak(cj());
+</script>
+</body>
+</html>

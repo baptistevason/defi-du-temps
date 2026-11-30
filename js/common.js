@@ -11,12 +11,14 @@ const TOPICS=[
  {k:"alphabet",s:"anglais",t:"English : the alphabet",e:"🔤",col:"var(--alphabet)",sub:"Les 26 lettres en anglais",lesson:"lecon-alphabet.html"},
  {k:"phrases",s:"anglais",t:"English : basic phrases",e:"💬",col:"var(--phrases)",sub:"Dire bonjour, se présenter, être poli",lesson:"lecon-phrases.html"},
  {k:"nombres",s:"anglais",t:"English : numbers & colours",e:"🔢",col:"var(--nombres)",sub:"Compter jusqu'à 20 et dire les couleurs",lesson:"lecon-nombres.html"},
- {k:"tables",s:"maths",t:"Maths : les tables de multiplication",e:"✖️",col:"var(--tables)",sub:"Apprendre les tables de 2 à 9 et les retenir",lesson:"lecon-tables.html"}
+ {k:"tables",s:"maths",t:"Maths : les tables de multiplication",e:"✖️",col:"var(--tables)",sub:"Apprendre les tables de 2 à 9 et les retenir",lesson:"lecon-tables.html"},
+ {k:"animaux",s:"anglais",t:"English : the animals",e:"🐻",col:"var(--animaux)",sub:"Ours, oiseau, grenouille, cheval… en anglais",lesson:"lecon-animaux.html"},
+ {k:"futur",s:"francais",t:"Le futur : être, avoir, faire",e:"🚀",col:"var(--futur)",sub:"Conjuguer 3 verbes très importants au futur",lesson:"lecon-futur.html"}
 ];
 const SUBJECTS=[
- {k:"francais",t:"Français",e:"✍️",col:"#C2410C",sub:"Bien écrire les jours et les mois"},
+ {k:"francais",t:"Français",e:"✍️",col:"#C2410C",sub:"Jours, mois et verbes au futur"},
  {k:"maths",t:"Maths",e:"🔢",col:"#4338CA",sub:"Calendrier, chiffres romains, tables de multiplication"},
- {k:"anglais",t:"English",e:"🇬🇧",col:"#0E7490",sub:"Alphabet, phrases, nombres et couleurs"}];
+ {k:"anglais",t:"English",e:"🇬🇧",col:"#0E7490",sub:"Alphabet, phrases, nombres, couleurs et animaux"}];
 const GAMES=[
  {k:"memory",t:"Memory",e:"🃏",page:"jeu-memory.html",sub:"Retrouve les paires de cartes",trains:"Mémoire visuelle · attention",unit:"paires"},
  {k:"suite",t:"La suite de couleurs",e:"🔴",page:"jeu-suite.html",sub:"Regarde, retiens, rejoue dans le même ordre",trains:"Mémoire de travail · concentration",unit:"couleurs"},
@@ -114,7 +116,23 @@ const PH=PH_GROUPS.flatMap(g=>g.items);
 /* Nombres et couleurs en anglais */
 const NUM=[["1","one","un"],["2","two","deux"],["3","three","trois"],["4","four","quatre"],["5","five","cinq"],["6","six","six"],["7","seven","sept"],["8","eight","huit"],["9","nine","neuf"],["10","ten","dix"],["11","eleven","onze"],["12","twelve","douze"],["13","thirteen","treize"],["14","fourteen","quatorze"],["15","fifteen","quinze"],["16","sixteen","seize"],["17","seventeen","dix-sept"],["18","eighteen","dix-huit"],["19","nineteen","dix-neuf"],["20","twenty","vingt"]];
 const COL=[["red","rouge","#D32F2F"],["blue","bleu","#1976D2"],["green","vert","#2E7D32"],["yellow","jaune","#FBC02D"],["orange","orange","#F57C00"],["pink","rose","#EC407A"],["purple","violet","#7B1FA2"],["black","noir","#212121"],["white","blanc","#FFFFFF"],["brown","marron","#6D4C41"]];
-const swatch=c=>`<span style="display:inline-block;width:56px;height:56px;border-radius:12px;border:3px solid #1F2937;background:${c};vertical-align:middle"></span>`;
+
+/* Animaux en anglais : [anglais, français, emoji, prononciation approximative, groupe] */
+const ANIM=[
+ ["dog","chien","🐶","dogue","maison"],["cat","chat","🐱","cat","maison"],["rabbit","lapin","🐰","rabbite","maison"],["mouse","souris","🐭","maouss","maison"],["cow","vache","🐮","kaou","maison"],
+ ["pig","cochon","🐷","pigue","maison"],["sheep","mouton","🐑","chip","maison"],["horse","cheval","🐴","horss","maison"],["duck","canard","🦆","deuk","maison"],["chicken","poule","🐔","tchikine","maison"],
+ ["bear","ours","🐻","bèr","nature"],["bird","oiseau","🐦","beurd","nature"],["frog","grenouille","🐸","frogue","nature"],["fox","renard","🦊","foxe","nature"],["wolf","loup","🐺","ououlf","nature"],
+ ["owl","hibou","🦉","aoul","nature"],["fish","poisson","🐟","fiche","nature"],["turtle","tortue","🐢","teurtle","nature"],["spider","araignée","🕷️","spaïdeur","nature"],["butterfly","papillon","🦋","beteurflaï","nature"],
+ ["lion","lion","🦁","laïeune","safari"],["elephant","éléphant","🐘","élifeunte","safari"],["monkey","singe","🐵","monki","safari"],["tiger","tigre","🐯","taïgueur","safari"],["giraffe","girafe","🦒","djirafe","safari"],
+ ["snake","serpent","🐍","sneïke","safari"],["penguin","pingouin","🐧","pingouine","safari"]];
+const ANIM_GROUPS=[["maison","🏡 À la maison et à la ferme"],["nature","🌳 Dans la nature"],["safari","🦁 Au zoo et en safari"]];
+/* Le futur : être, avoir, faire */
+const FUT={
+ etre:{inf:"être",f:["serai","seras","sera","serons","serez","seront"],p:["suis","es","est","sommes","êtes","sont"],ctx:"à l'école"},
+ avoir:{inf:"avoir",f:["aurai","auras","aura","aurons","aurez","auront"],p:["ai","as","a","avons","avez","ont"],ctx:"un nouveau jeu"},
+ faire:{inf:"faire",f:["ferai","feras","fera","ferons","ferez","feront"],p:["fais","fais","fait","faisons","faites","font"],ctx:"du vélo"}};
+const PERS=[["je","j'",0],["tu","tu",1],["il","il",2],["elle","elle",2],["on","on",2],["nous","nous",3],["vous","vous",4],["ils","ils",5],["elles","elles",5]];
+const subj=(v,p)=>p[0]==="je"?(v==="avoir"?"j'":"je "):p[1]+" ";const swatch=c=>`<span style="display:inline-block;width:56px;height:56px;border-radius:12px;border:3px solid #1F2937;background:${c};vertical-align:middle"></span>`;
 
 /* ===== Progression : historique, série, niveaux, médailles ===== */
 function today(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
@@ -133,7 +151,7 @@ function improved(){return Object.keys(S.scores).some(id=>{const h=S.hist.filter
 const BADGES=[
 ["pas","👣","Premier pas","Faire sa première évaluation",()=>S.hist.length>=1],
 ["lec","📖","Lecteur","Lire une première leçon",()=>Object.keys(S.lessons).length>=1],
-["cur","🔭","Grand curieux","Lire les 8 leçons",()=>Object.keys(S.lessons).length>=8],
+["cur","🔭","Grand curieux","Lire toutes les leçons",()=>Object.keys(S.lessons).length>=TOPICS.length],
 ["jours","📅","Roi des jours","Maîtriser les jours de la semaine",()=>topicMastered("jours")],
 ["mois","🗓️","Roi des mois","Maîtriser les mois",()=>topicMastered("mois")],
 ["annee","🌍","Maître de l'année","Maîtriser les jours de l'année",()=>topicMastered("annee")],

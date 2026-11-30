@@ -164,8 +164,8 @@ const EVALS={
   {id:"tables-n2-qcm",lvl:2,timer:10,title:"Niveau 2 · Choisis vite le bon résultat",desc:"10 questions, 10 secondes chacune",mk:()=>mulChoix([2,3,4,5,6,7,8,9],10)},
   {id:"tables-n2-eclair",lvl:2,timer:10,title:"Niveau 2 · Éclair : toutes les tables",desc:"15 calculs et trous, 10 secondes chacun",mk:()=>[...mulType([2,3,4,5,6,7,8,9],9),...mulTrous([2,3,4,5,6,7,8,9],6)]}]},
  final:{title:"Le contrôle final",e:"🏆",col:"var(--final)",lesson:"lecons.html",tests:[
-  {id:"final",s:"francais",title:"Contrôle final (tout mélangé)",desc:"20 questions : jours, mois, année, chiffres romains",mk:()=>[...genJours(5),...genMois(5),...qaQ(5),...lire(3),...ecrireR(2)]},
-  {id:"final-english",s:"anglais",title:"Contrôle final English (tout mélangé)",desc:"15 questions : alphabet, phrases, nombres, couleurs",mk:()=>[...alphaQuiz(3),...alphaEcoute(2),...phQuiz(3),...phEcoute(2),...phDialogue(2),...numQuiz(2),...colQuiz(1)]},
+  {id:"final",s:"francais",title:"Contrôle final (tout mélangé)",desc:"23 questions : jours, mois, année, chiffres romains, futur",mk:()=>[...genJours(5),...genMois(5),...qaQ(5),...lire(3),...ecrireR(2),...futurQuiz(3)]},
+  {id:"final-english",s:"anglais",title:"Contrôle final English (tout mélangé)",desc:"17 questions : alphabet, phrases, nombres, couleurs, animaux",mk:()=>[...alphaQuiz(3),...alphaEcoute(2),...phQuiz(3),...phEcoute(2),...phDialogue(2),...numQuiz(2),...colQuiz(1),...animQuiz(2)]},
   {id:"final-maths",s:"maths",title:"Contrôle final Maths (tout mélangé)",desc:"15 questions : les tables de multiplication",mk:()=>[...mulType([2,3,4,5],4),...mulType([6,7,8,9],4),...mulChoix([2,3,4,5,6,7,8,9],3),...mulTrous([2,3,4,5,6,7,8,9],2),...problemes(2)]}]}
 };
 
@@ -175,3 +175,35 @@ EVALS.tablesUne={s:"maths",title:"Une table à la fois",e:"🎯",col:"var(--tabl
  for(let n=2;n<=9;n++)L.push({id:"table-"+n,title:"La table de "+n,desc:"10 questions : calculs, choix et trous",mk:()=>[...mulType([n],6),...mulChoix([n],2),...mulTrous([n],2)]});
  for(let n=2;n<=9;n++)L.push({id:"table-"+n+"-n2",lvl:2,timer:10,title:"Niveau 2 · La table de "+n,desc:"9 questions, 10 secondes par réponse",mk:()=>[...mulType([n],6),...mulTrous([n],3)]});
  return L})()};
+
+/* ----- Anglais : les animaux ----- */
+const animOpts=(a,key,n)=>shuffle([a[key],...sub(ANIM.filter(x=>x!==a),n).map(x=>x[key])]);
+const animQuiz=n=>sub(ANIM,n).map((a,i)=>{
+ if(i%3===0)return choiceQ(`Quel animal est-ce ? ${a[2]}`,animOpts(a,0,3),a[0],`${a[2]} = ${a[0]} (${a[1]})`);
+ if(i%3===1)return choiceQ(`Comment dit-on « ${a[1]} » en anglais ?`,animOpts(a,0,3),a[0],`${a[1]} se dit : ${a[0]}`);
+ return choiceQ(`Que veut dire « ${a[0]} » ?`,animOpts(a,1,3),a[1],`${a[0]} = ${a[1]}`)});
+const animEcoute=n=>sub(ANIM,n).map(a=>({type:"choice",prompt:"🔊 Écoute l'animal, puis choisis son image :",speak:a[0],lang:"en-GB",choices:animOpts(a,2,3),answer:a[2],explain:`${a[0]} = ${a[1]} ${a[2]}`}));
+const animEcrire=n=>sub(ANIM,n).map(a=>({type:"type",silent:true,prompt:`Écris en anglais : ${a[1]} ${a[2]}`,answer:a[0],explain:`${a[1]} s'écrit : ${a[0]}`}));
+const animOrdre=()=>["bear","frog","horse","bird","duck","fish"].map(w=>{const a=ANIM.find(x=>x[0]===w);return letters(`Remets les lettres dans l'ordre pour écrire « ${w} » ${a[2]} (${a[1]}) :`,w)});
+EVALS.animaux={s:"anglais",title:"English : the animals",e:"🐻",col:"var(--animaux)",lesson:"lecon-animaux.html",tests:[
+ {id:"animaux-quiz",title:"Les animaux : quiz",desc:"10 questions avec des images",mk:()=>animQuiz(10)},
+ {id:"animaux-ecoute",title:"J'écoute les animaux",desc:"8 animaux à reconnaître en écoutant",mk:()=>animEcoute(8)},
+ {id:"animaux-ecrire",title:"J'écris les animaux",desc:"8 mots à écrire en anglais",mk:()=>animEcrire(8)},
+ {id:"animaux-ordre",title:"Ordre et lettres",desc:"6 mots à remettre dans l'ordre",mk:()=>animOrdre()}]};
+/* ----- Français : le futur de être, avoir, faire ----- */
+const FV=["etre","avoir","faire"];
+function futQ(){const v=pick(FV),p=pick(PERS);return{v,p,F:FUT[v],form:FUT[v].f[p[2]],pres:FUT[v].p[p[2]]}}
+const futStem=(x,blank)=>`Demain, ${subj(x.v,x.p)}${blank} (${x.F.inf}) ${x.F.ctx}.`;
+const futurQuiz=n=>Array.from({length:n},()=>{const x=futQ();
+ const wrong=new Set([x.pres]);x.F.f.forEach(f=>{if(f!==x.form&&wrong.size<3)wrong.add(f)});
+ return choiceQ(futStem(x,"<u>…</u>")+" Choisis la bonne forme au futur :",shuffle([x.form,...wrong]),x.form,`${subj(x.v,x.p)}${x.form} : « ${x.p[0]} » → ${x.form} (futur de ${x.F.inf}).`)});
+const futurEcrire=n=>Array.from({length:n},()=>{const x=futQ();return{type:"type",silent:true,prompt:"Écris le verbe au futur : "+futStem(x,"…"),answer:x.form,explain:`${subj(x.v,x.p)}${x.form} ${x.F.ctx}.`}});
+const FSENT=[["Demain, nous serons en vacances.","au futur"],["Hier, il a fait un gâteau.","au passé"],["Je fais mes devoirs.","au présent"],["Tu auras dix ans.","au futur"],["Ils étaient à la plage.","au passé"],["Elle fera du vélo samedi prochain.","au futur"],["Nous avons un chien.","au présent"],["Vous ferez un dessin.","au futur"],["Elles sont contentes.","au présent"],["J'ai fait un puzzle hier.","au passé"],["Je serai médecin plus tard.","au futur"],["Tu as mangé une pomme.","au passé"],["Il a un ballon.","au présent"],["On aura de la neige demain.","au futur"]];
+const futurTemps=n=>sub(FSENT,n).map(s=>choiceQ(`Cette phrase est-elle au passé, au présent ou au futur ? <br><i>« ${s[0]} »</i>`,["au passé","au présent","au futur"],s[1],`« ${s[0]} » est ${s[1]}.`,true));
+const futurOrdre=()=>[...["Demain nous serons à la plage","Tu auras un cadeau samedi","Ils feront un gâteau demain","Je serai content demain"].map(s=>({type:"compose",prompt:"Remets les mots dans l'ordre pour faire une phrase au futur :",items:s.split(" "),answer:s.split(" "),explain:`La phrase : ${s}.`})),
+ letters("Remets les lettres dans l'ordre : être au futur avec « nous » →","serons"),letters("Remets les lettres dans l'ordre : faire au futur avec « vous » →","ferez")];
+EVALS.futur={s:"francais",title:"Le futur : être, avoir, faire",e:"🚀",col:"var(--futur)",lesson:"lecon-futur.html",tests:[
+ {id:"futur-quiz",title:"Choisis la bonne forme",desc:"10 questions : être, avoir, faire au futur",mk:()=>futurQuiz(10)},
+ {id:"futur-ecrire",title:"J'écris les verbes au futur",desc:"8 verbes à écrire sans aide",mk:()=>futurEcrire(8)},
+ {id:"futur-temps",title:"Passé, présent ou futur ?",desc:"8 phrases à classer",mk:()=>futurTemps(8)},
+ {id:"futur-ordre",title:"Ordre et lettres",desc:"6 exercices : phrases et mots à reconstruire",mk:()=>futurOrdre()}]};

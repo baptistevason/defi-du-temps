@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leçon : les animaux en anglais – Le Défi du Temps</title>
+<link rel="stylesheet" href="css/style.css?v=20261130a">
+</head>
+<body>
+<div class="wrap">
+<div id="shell"></div>
+<main id="main">
+ <span class="sec">Partie 1 · Leçon</span>
+ <h1 style="color:var(--animaux)">🐻 English : the animals</h1>
+
+ <h2>1. Je découvre</h2>
+ <p>Touche un animal pour écouter son nom en anglais 🔊 et répète-le à voix haute ! Sous chaque mot, tu vois comment le dire <b>à peu près</b> avec des sons français.</p>
+ <div id="groups"></div>
+
+ <h2>2. Mes astuces</h2>
+ <div class="tip"><b class="t">🎯 Les mots qui ressemblent au français :</b> <span class="k">lion</span> · <span class="k">tiger</span> (tigre) · <span class="k">elephant</span> (éléphant) · <span class="k">giraffe</span> (girafe) · <span class="k">penguin</span> (pingouin) · <span class="k">fox</span>. On les reconnaît vite, mais on les <u>prononce</u> à l'anglaise !</div>
+ <div class="tip"><b class="t">✍️ Les mots difficiles à écrire :</b> <span class="k">horse</span> (cheval, avec un « e » à la fin) · <span class="k">bird</span> (oiseau) · <span class="k">mouse</span> · <span class="k">sheep</span> (deux « e ») · <span class="k">chicken</span> · <span class="k">butterfly</span> (papillon).</div>
+ <div class="tip"><b class="t">🔤 « a » ou « an » ?</b> On dit <span class="k">a</span> dog, <span class="k">a</span> frog, <span class="k">a</span> bear… mais <span class="k">an</span> elephant et <span class="k">an</span> owl, car ils commencent par une voyelle (a, e, i, o, u).</div>
+ <div class="tip"><b class="t">👯 Plusieurs animaux :</b> en général, on ajoute <b>-s</b> : one dog → two dog<b>s</b>. Mais attention : one mouse → two <b>mice</b> 🐭🐭, et <b>sheep</b> (mouton) et <b>fish</b> (poisson) ne changent pas !</div>
+
+ <div class="card" style="margin-top:14px">
+  <h3>🎲 Quel est cet animal ?</h3>
+  <p>Regarde l'image, réfléchis, puis touche pour voir la réponse.</p>
+  <div class="conv" id="rq" style="font-size:4rem"></div>
+  <p style="text-align:center" id="ra" class="prompt">&nbsp;</p>
+  <p class="row" style="justify-content:center"><button class="btn green" id="rr">👀 Voir la réponse</button><button class="btn alt" id="rn">🎲 Un autre animal</button></p>
+ </div>
+
+ <h2>3. Je m'entraîne <span class="hint">(sans note)</span></h2>
+ <p>Méthode <b>Regarde – Cache – Écris – Vérifie</b>. D'abord les animaux de la ferme :</p>
+ <div class="cc" data-lang="en-GB" data-words="dog,cat,rabbit,mouse,cow,pig,sheep,horse,duck,chicken"></div>
+ <p style="margin-top:16px">Puis les animaux de la nature :</p>
+ <div class="cc" data-lang="en-GB" data-words="bear,bird,frog,fox,wolf,owl,fish,turtle,spider,butterfly"></div>
+ <p style="margin-top:16px">Et pour finir, le zoo :</p>
+ <div class="cc" data-lang="en-GB" data-words="lion,elephant,monkey,tiger,giraffe,snake,penguin"></div>
+
+ <div class="retiens"><h3>✅ Je retiens</h3><ul>
+  <li><b>bear</b> ours · <b>bird</b> oiseau · <b>frog</b> grenouille · <b>horse</b> cheval</li>
+  <li><b>dog</b> chien · <b>cat</b> chat · <b>rabbit</b> lapin · <b>mouse</b> souris · <b>fish</b> poisson</li>
+  <li><b>cow</b> vache · <b>pig</b> cochon · <b>sheep</b> mouton · <b>duck</b> canard · <b>chicken</b> poule</li>
+  <li><b>lion</b> · <b>tiger</b> · <b>elephant</b> · <b>monkey</b> singe · <b>giraffe</b> girafe · <b>snake</b> serpent</li>
+  <li>On dit <b>an</b> devant une voyelle : <b>an</b> elephant, <b>an</b> owl.</li></ul></div>
+
+ <h2>4. Je vérifie que j'ai compris <span class="hint">(touche la question)</span></h2>
+ <div class="qa"><button aria-expanded="false">Comment dit-on « grenouille » en anglais ?</button><div class="ans" hidden>Frog.</div></div>
+ <div class="qa"><button aria-expanded="false">Que veut dire « horse » ?</button><div class="ans" hidden>Cheval.</div></div>
+ <div class="qa"><button aria-expanded="false">Comment dit-on « oiseau » en anglais ?</button><div class="ans" hidden>Bird.</div></div>
+ <div class="qa"><button aria-expanded="false">Comment dit-on « ours » en anglais ?</button><div class="ans" hidden>Bear.</div></div>
+
+ <div class="card" style="margin-top:22px;text-align:center"><h3>Tu te sens prêt ?</h3><a class="btn big" href="evaluations.html#animaux">📝 Passer l'évaluation des animaux</a>
+  <p style="margin-top:10px"><a class="btn green" href="jeu-memory.html">🃏 Jouer au memory « Animals »</a></p></div>
+ <p class="row" style="margin-top:14px"><a class="btn alt" href="lecon-nombres.html">← Nombres et couleurs</a><a class="btn blue" href="lecons.html">Toutes les leçons →</a></p>
+</main>
+<footer>Le Défi du Temps · soutien scolaire CE2</footer>
+</div>
+<script src="js/common.js?v=20261130a"></script>
+<script>
+shell("lecons","Hello ! On découvre les animaux en anglais !");
+$("#groups").innerHTML=ANIM_GROUPS.map(([g,t])=>`<h3>${t}</h3><div class="agrid">${ANIM.filter(a=>a[4]===g).map(a=>`<button class="ncard" data-speak="${a[0]}" data-lang="en-GB"><span class="d" style="font-size:2.4rem">${a[2]}</span><b>${a[0]}</b><span>${a[1]}</span><span style="font-size:.8rem">🗣️ ${a[3]}</span></button>`).join("")}</div>`).join("");
+let cur=null;
+function newQ(){let a;do{a=pick(ANIM)}while(a===cur);cur=a;$("#rq").textContent=a[2];$("#ra").innerHTML="&nbsp;"}
+$("#rn").onclick=newQ;$("#rr").onclick=()=>{$("#ra").innerHTML=`<b>${cur[0]}</b> = ${cur[1]}`;speak(cur[0],"en-GB")};newQ();
+</script>
+</body>
+</html>

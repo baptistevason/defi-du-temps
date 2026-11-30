@@ -22,6 +22,7 @@
   nombres:{t:"🔢 Chiffres et mots",mk:()=>shuffle([[2,"deux"],[3,"trois"],[4,"quatre"],[5,"cinq"],[6,"six"],[7,"sept"],[8,"huit"],[9,"neuf"],[10,"dix"],[12,"douze"]]).map(([n,w])=>[String(n),w])},
   couleurs:{t:"🎨 Les couleurs",mk:()=>shuffle([["🟥","rouge"],["🟦","bleu"],["🟩","vert"],["🟨","jaune"],["🟧","orange"],["🟪","violet"],["⬛","noir"],["⬜","blanc"]]).map(x=>x)},
   english:{t:"🇬🇧 Colours in English",mk:()=>shuffle([["🟥","red"],["🟦","blue"],["🟩","green"],["🟨","yellow"],["🟧","orange"],["🟪","purple"],["⬛","black"],["⬜","white"]]).map(x=>x)},
+  animauxEn:{t:"🐻 Animals in English",mk:()=>shuffle(ANIM).map(x=>[x[2],x[0]])},
   formes:{t:"🔷 Les formes",mk:()=>shuffle(["⭐","❤️","🔺","🔵","🟢","🌙","☀️","🍀"]).map(e=>[e,e])}};
  const SIZES=[["Facile · 3 paires",3],["Moyen · 6 paires",6],["Difficile · 8 paires",8]];
  function memory(){

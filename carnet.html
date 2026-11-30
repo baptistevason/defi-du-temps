@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Mon carnet de champion – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261126a">
+<link rel="stylesheet" href="css/style.css?v=20261130a">
 </head>
 <body>
 <div class="wrap">
@@ -40,11 +40,11 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261126a"></script>
-<script src="js/evals-data.js?v=20261126a"></script>
+<script src="js/common.js?v=20261130a"></script>
+<script src="js/evals-data.js?v=20261130a"></script>
 <script>
 shell("carnet","Regarde tout ce que tu as accompli !");
-var KEYS=["jours","mois","annee","romains","alphabet","phrases","nombres","tables","final","tablesUne"];
+var KEYS=["jours","mois","annee","romains","alphabet","phrases","nombres","animaux","futur","tables","final","tablesUne"],MK=TOPICS.map(function(o){return o.k});
 function frDate(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function testTitle(id){for(var i=0;i<KEYS.length;i++){var t=EVALS[KEYS[i]].tests.filter(function(x){return x.id===id})[0];if(t)return EVALS[KEYS[i]].e+" "+t.title}return id}
 function render(){
@@ -53,9 +53,9 @@ function render(){
  var pct=L.next?Math.round(100*(L.xp-L.from)/(L.next-L.from)):100;
  var week=S.hist.filter(function(x){return x.t>Date.now()-7*864e5}).length;
  var lessons=Object.keys(S.lessons).length;
- var mast=KEYS.slice(0,8).filter(topicMastered).length;
+ var mast=MK.filter(topicMastered).length;
  $("#hero").innerHTML="<div class='card'><div class='lvlbox'><div class='lvlnum'><small>Niveau</small><span>"+L.n+"</span></div><div style='flex:1;min-width:200px'><h2 style='margin:0'>"+(S.name?esc(S.name)+", ":"")+L.name+"</h2><p style='margin:.2em 0 .5em'>⭐ <b>"+L.xp+" points</b>"+(L.next?" · encore "+(L.next-L.xp)+" pour le niveau suivant":" · niveau maximum atteint !")+"</p><div class='bar' role='progressbar' aria-valuenow='"+pct+"' aria-valuemin='0' aria-valuemax='100'><i style='width:"+pct+"%'></i></div></div></div>"
-  +"<div class='stats'><div class='stat'><b>🔥 "+st.cur+"</b>jour"+(st.cur>1?"s":"")+" de suite<br><small>record : "+st.best+"</small></div><div class='stat'><b>📖 "+lessons+"/8</b>leçons lues</div><div class='stat'><b>📝 "+S.hist.length+"</b>évaluations faites<br><small>"+week+" cette semaine</small></div><div class='stat'><b>🌟 "+mast+"/8</b>thèmes maîtrisés</div><div class='stat'><b>🎖️ "+nE+"/"+BADGES.length+"</b>médailles</div></div></div>";
+  +"<div class='stats'><div class='stat'><b>🔥 "+st.cur+"</b>jour"+(st.cur>1?"s":"")+" de suite<br><small>record : "+st.best+"</small></div><div class='stat'><b>📖 "+lessons+"/"+MK.length+"</b>leçons lues</div><div class='stat'><b>📝 "+S.hist.length+"</b>évaluations faites<br><small>"+week+" cette semaine</small></div><div class='stat'><b>🌟 "+mast+"/"+MK.length+"</b>thèmes maîtrisés</div><div class='stat'><b>🎖️ "+nE+"/"+BADGES.length+"</b>médailles</div></div></div>";
  $("#badges").innerHTML=BADGES.map(function(b){var on=E[b[0]];return "<div class='bdg"+(on?"":" off")+"'><i>"+(on?b[1]:"❓")+"</i><b>"+b[2]+"</b><small>"+b[3]+"</small></div>"}).join("");
  function tcardC(k){var p=topicPct(k),T=EVALS[k],t1=lv1(k),t2=lv2(k),done=t1.filter(function(x){return S.scores[x.id]}).length,lk=TOPICS.filter(function(o){return o.k===k})[0];
   var read=lk?(S.lessons[k]?"✅ leçon lue":"⬜ leçon à lire"):"";
@@ -75,7 +75,7 @@ function render(){
    +S.hist.slice(-6).reverse().map(function(x){return "<li>"+frDate(x.d)+" – "+testTitle(x.id)+" : <b>"+x.sc+"/"+x.n+"</b></li>"}).join("")+"</ul></div>"}
  else h+="<div class='card'><p>Pas encore d'évaluation. Fais ta première et tes progrès apparaîtront ici ! <a href='evaluations.html'>📝 Commencer</a></p></div>";
  $("#prog").innerHTML=h;
- var tot=KEYS.length,mm=KEYS.slice(0,8).filter(topicMastered);
+ var tot=KEYS.length,mm=MK.filter(topicMastered);
  $("#dip").innerHTML="<div style='font-size:2.6rem'>🏆</div><h2>Diplôme du Défi du Temps</h2><p>décerné à</p><div class='nm'>"+(S.name?esc(S.name):"………………………")+"</div><p>pour son travail en CE2 : <b>"+L.name+"</b> (niveau "+L.n+", "+L.xp+" points)</p><p>"+(mm.length?"Thèmes maîtrisés : "+mm.map(function(k){return EVALS[k].e+" "+EVALS[k].title}).join(", "):"Thèmes en cours d'apprentissage : bravo pour ta persévérance !")+"</p><p>🎖️ "+nE+" médaille"+(nE>1?"s":"")+" · 📝 "+S.hist.length+" évaluations · 🔥 record de "+st.best+" jour"+(st.best>1?"s":"")+" de suite</p><p>Fait le "+frDate(today())+"</p>";
  $("#bk").textContent=S.lastExport?("Dernière sauvegarde téléchargée le "+frDate(S.lastExport)+"."):"Aucune sauvegarde téléchargée pour l'instant.";
 }
