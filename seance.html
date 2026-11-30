@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ma séance du jour – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130c">
+<link rel="stylesheet" href="css/style.css?v=20261130d">
 </head>
 <body>
 <div class="wrap">
@@ -20,8 +20,8 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130c"></script>
-<script src="js/evals-data.js?v=20261130c"></script>
+<script src="js/common.js?v=20261130d"></script>
+<script src="js/evals-data.js?v=20261130d"></script>
 <script>
 shell("seance","Une étape à la fois, tu vas y arriver !");
 const SK="defi-seance";
@@ -57,7 +57,7 @@ function render(force){
  for(let i=0;i<p.steps.length;i++)if(!done[i]){cur=i;break}
  $("#steps").innerHTML=p.steps.map((st,i)=>{const dn=done[i],isCur=i===cur;
   const act=dn?"":st.ty==="pause"?(isCur?'<button class="btn green" id="ps">☕ Lancer la pause</button>':""):(isCur?'<a class="btn big" href="'+st.href+'">Commencer →</a>':'<span class="hint">Après l\'étape précédente</span>');
-  return '<div class="card stepc'+(dn?" done":"")+'" style="'+(isCur?"border-color:var(--futur);":"")+'"><span class="no">'+(dn?"✅":(i+1)+"️⃣")+'</span><div style="flex:1"><b>'+st.ico+" "+esc(st.t)+'</b><br><span class="hint">'+esc(st.d)+'</span><div id="pc"></div></div><div>'+act+'</div></div>'}).join("");
+  return '<div class="card stepc'+(dn?" done":"")+'" style="'+(isCur?"border-color:#1B8FC8;":"")+'"><span class="no">'+(dn?"✅":(i+1)+"️⃣")+'</span><div style="flex:1"><b>'+st.ico+" "+esc(st.t)+'</b><br><span class="hint">'+esc(st.d)+'</span><div id="pc"></div></div><div>'+act+'</div></div>'}).join("");
  const ps=$("#ps");if(ps)ps.onclick=()=>pause(p);
  if(cur===-1){if(!p.fin){S=load();if(S.seances.indexOf(today())<0)S.seances.push(today());markDay();save();p.fin=true;savePlan(p);confetti()}
   $("#end").innerHTML='<div class="card" style="text-align:center;background:#C9F2D3"><div class="bigemo">🎉</div><h2>Séance terminée, bravo !</h2><p class="prompt">Tu as bien travaillé. C\'est assez pour aujourd\'hui : va jouer dehors !</p><a class="btn" href="carnet.html">🏅 Voir mon carnet</a></div>'}

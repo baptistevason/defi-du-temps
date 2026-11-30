@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Coin des parents – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130c">
+<link rel="stylesheet" href="css/style.css?v=20261130d">
 </head>
 <body>
 <div class="wrap">
@@ -42,8 +42,8 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130c"></script>
-<script src="js/evals-data.js?v=20261130c"></script>
+<script src="js/common.js?v=20261130d"></script>
+<script src="js/evals-data.js?v=20261130d"></script>
 <script>
 shell("parents","Coin des parents : progression, plan et conseils.");
 $("#gtab").innerHTML="<tr><th>Jeu</th><th>Ce qu'il travaille</th><th>Parties</th><th>Record</th><th>Victoires vs Robo</th></tr>"+GAMES.map(g=>{const x=(load().games||{})[g.k];return `<tr><td>${g.e} ${g.t}</td><td>${g.trains}</td><td>${x?x.plays:0}</td><td>${x?esc(x.bestLabel||String(x.best)):"–"}</td><td>${x&&x.extra&&x.extra.duelWins?x.extra.duelWins:0}</td></tr>`}).join("");

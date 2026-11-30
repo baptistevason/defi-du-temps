@@ -80,11 +80,11 @@ function shell(active,msg){applySettings();try{var m=location.pathname.match(/le
  const nav=[["index.html","home","🏠 Accueil"],["seance.html","seance","⭐ Ma séance"],["lecons.html","lecons","📖 Leçons"],["evaluations.html","evals","📝 Évaluations"],["jeux.html","jeux","🧠 Jeux"],["fiches.html","fiches","✏️ Fiches"],["carnet.html","carnet","🏅 Mon carnet"],["parents.html","parents","👨‍👩‍👦 Parents"]];
  $("#shell").innerHTML=`<header>
   <svg id="mascot" viewBox="0 0 100 100" aria-hidden="true">
-   <circle cx="24" cy="16" r="11" fill="#E63946" stroke="#1F2937" stroke-width="4"/><circle cx="76" cy="16" r="11" fill="#E63946" stroke="#1F2937" stroke-width="4"/>
-   <circle cx="50" cy="56" r="40" fill="#FFD93D" stroke="#1F2937" stroke-width="4"/>
-   <circle cx="37" cy="48" r="7" fill="#fff" stroke="#1F2937" stroke-width="3"/><circle cx="63" cy="48" r="7" fill="#fff" stroke="#1F2937" stroke-width="3"/>
-   <circle cx="38" cy="49" r="3" fill="#1F2937"/><circle cx="64" cy="49" r="3" fill="#1F2937"/>
-   <path d="M33 64 Q50 82 67 64" fill="#fff" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/></svg>
+   <circle cx="24" cy="16" r="11" fill="#29ABE2" stroke="#0B2A4A" stroke-width="4"/><circle cx="76" cy="16" r="11" fill="#29ABE2" stroke="#0B2A4A" stroke-width="4"/>
+   <circle cx="50" cy="56" r="40" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="4"/>
+   <circle cx="37" cy="48" r="7" fill="#fff" stroke="#0B2A4A" stroke-width="3"/><circle cx="63" cy="48" r="7" fill="#fff" stroke="#0B2A4A" stroke-width="3"/>
+   <circle cx="38" cy="49" r="3" fill="#0B2A4A"/><circle cx="64" cy="49" r="3" fill="#0B2A4A"/>
+   <path d="M33 64 Q50 82 67 64" fill="#fff" stroke="#0B2A4A" stroke-width="4" stroke-linecap="round"/></svg>
   <div class="bubble" id="bubble" role="status" aria-live="polite">${esc(msg||"Salut ! Moi, c'est Tic-Tac.")}</div></header>
   <nav class="main" aria-label="Menu principal">${nav.map(([h,k,l])=>`<a href="${h}" ${active===k?'aria-current="page"':""}>${l}</a>`).join("")}</nav>`;
 }
@@ -145,7 +145,7 @@ const FUT={
  avoir:{inf:"avoir",f:["aurai","auras","aura","aurons","aurez","auront"],p:["ai","as","a","avons","avez","ont"],ctx:"un nouveau jeu"},
  faire:{inf:"faire",f:["ferai","feras","fera","ferons","ferez","feront"],p:["fais","fais","fait","faisons","faites","font"],ctx:"du vélo"}};
 const PERS=[["je","j'",0],["tu","tu",1],["il","il",2],["elle","elle",2],["on","on",2],["nous","nous",3],["vous","vous",4],["ils","ils",5],["elles","elles",5]];
-const subj=(v,p)=>p[0]==="je"?(v==="avoir"?"j'":"je "):p[1]+" ";const swatch=c=>`<span style="display:inline-block;width:56px;height:56px;border-radius:12px;border:3px solid #1F2937;background:${c};vertical-align:middle"></span>`;
+const subj=(v,p)=>p[0]==="je"?(v==="avoir"?"j'":"je "):p[1]+" ";const swatch=c=>`<span style="display:inline-block;width:56px;height:56px;border-radius:12px;border:3px solid #0B2A4A;background:${c};vertical-align:middle"></span>`;
 
 /* ===== Progression : historique, série, niveaux, médailles ===== */
 function today(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}

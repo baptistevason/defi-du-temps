@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Mon carnet de champion – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130c">
+<link rel="stylesheet" href="css/style.css?v=20261130d">
 </head>
 <body>
 <div class="wrap">
@@ -41,8 +41,8 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130c"></script>
-<script src="js/evals-data.js?v=20261130c"></script>
+<script src="js/common.js?v=20261130d"></script>
+<script src="js/evals-data.js?v=20261130d"></script>
 <script>
 shell("carnet","Regarde tout ce que tu as accompli !");
 var KEYS=["jours","mois","annee","romains","alphabet","phrases","nombres","animaux","futur","tables","final","tablesUne"],MK=TOPICS.map(function(o){return o.k});
@@ -72,7 +72,7 @@ function render(){
  var last=S.hist.slice(-20);
  var h="";
  if(imp.length)h+="<div class='card' style='background:#C9F2D3'><h3 style='margin-top:0'>Bravo, tu progresses !</h3><ul>"+imp.join("")+"</ul></div>";
- if(last.length){h+="<div class='card' style='margin-top:12px'><h3 style='margin-top:0'>Mes derniers essais</h3><div class='hbars' role='img' aria-label='Scores des derniers essais'>"+last.map(function(x){var r=Math.round(100*x.sc/x.n);return "<span title='"+frDate(x.d)+" : "+x.sc+"/"+x.n+"' style='height:"+Math.max(r,4)+"%;background:"+(r>=90?"#7CD992":r>=60?"#FFD93D":"#F28B82")+"'></span>"}).join("")+"</div><p class='hint'>Chaque barre est un essai (vert : maîtrisé, jaune : en progrès, rouge : à revoir).</p><ul>"
+ if(last.length){h+="<div class='card' style='margin-top:12px'><h3 style='margin-top:0'>Mes derniers essais</h3><div class='hbars' role='img' aria-label='Scores des derniers essais'>"+last.map(function(x){var r=Math.round(100*x.sc/x.n);return "<span title='"+frDate(x.d)+" : "+x.sc+"/"+x.n+"' style='height:"+Math.max(r,4)+"%;background:"+(r>=90?"#7CD992":r>=60?"#3BB4EA":"#F28B82")+"'></span>"}).join("")+"</div><p class='hint'>Chaque barre est un essai (vert : maîtrisé, jaune : en progrès, rouge : à revoir).</p><ul>"
    +S.hist.slice(-6).reverse().map(function(x){return "<li>"+frDate(x.d)+" – "+testTitle(x.id)+" : <b>"+x.sc+"/"+x.n+"</b></li>"}).join("")+"</ul></div>"}
  else h+="<div class='card'><p>Pas encore d'évaluation. Fais ta première et tes progrès apparaîtront ici ! <a href='evaluations.html'>📝 Commencer</a></p></div>";
  $("#prog").innerHTML=h;

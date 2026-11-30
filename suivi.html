@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Suivi des progrès – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130c">
+<link rel="stylesheet" href="css/style.css?v=20261130d">
 <style>
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
 .kpi{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px;text-align:center}.kpi b{display:block;font-size:1.7rem}
@@ -27,8 +27,8 @@ svg text{font-family:inherit;font-size:11px;fill:#475569}
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130c"></script>
-<script src="js/evals-data.js?v=20261130c"></script>
+<script src="js/common.js?v=20261130d"></script>
+<script src="js/evals-data.js?v=20261130d"></script>
 <script>
 shell("parents","Voici les progrès réalisés.");
 const b64u=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -88,7 +88,7 @@ function render(first){
  /* à revoir */
  const weak=ids.filter(id=>pc(S.scores[id].best,S.scores[id].n)<60).map(id=>titleOf(id));
  const todo=ids.length===0?"Rien à signaler : aucune évaluation n'a encore été faite.":weak.length?"À revoir avec lui : <b>"+weak.map(esc).join("</b>, <b>")+"</b> (meilleur score sous 60 %).":"Aucune évaluation sous 60 % : bravo !";
- h+=`<div class="card" style="margin:12px 0;background:#FEF9C3"><h3 style="margin-top:0">🎯 Points d'attention</h3><p style="margin:0">${todo}</p></div>`;
+ h+=`<div class="card" style="margin:12px 0;background:#E3F4FD"><h3 style="margin-top:0">🎯 Points d'attention</h3><p style="margin:0">${todo}</p></div>`;
  /* jeux */
  h+=`<div class="card" style="margin:12px 0;border-top:12px solid #0F766E"><h3 style="margin-top:0;color:#0F766E">🧠 Jeux d'attention</h3><table class="sv"><tr><th>Jeu</th><th>Parties</th><th>Record</th><th>Victoires vs Robo</th><th>Dernière partie</th></tr>${GAMES.map(g=>{const x=S.games[g.k];return `<tr><td>${g.e} ${g.t}</td><td>${x?x.plays:0}</td><td>${x?esc(x.bestLabel):"–"}</td><td>${x&&x.extra&&x.extra.duelWins?x.extra.duelWins:0}</td><td>${x&&x.last?fd(x.last):"–"}</td></tr>`}).join("")}</table></div>`;
  /* leçons */
@@ -98,7 +98,7 @@ function render(first){
 (async function(){
  const hash=location.hash.slice(1);let shared=false;
  if(hash){try{S=clean(await decode(hash));shared=true}catch(e){$("#src").innerHTML='<div class="card"><p>❌ Ce lien de suivi est illisible ou incomplet. Demande à ton enfant de le recréer depuis son carnet.</p></div>'}}
- if(shared)$("#src").innerHTML=`<div class="card" style="background:#DCEBFF"><p style="margin:0">👀 Suivi ${S.name?"de <b>"+esc(S.name)+"</b> ":""}reçu par lien (lecture seule, instantané du moment où le lien a été créé). Ces données ne sont pas enregistrées sur cet appareil.</p></div>`;
+ if(shared)$("#src").innerHTML=`<div class="card" style="background:#D6EEFB"><p style="margin:0">👀 Suivi ${S.name?"de <b>"+esc(S.name)+"</b> ":""}reçu par lien (lecture seule, instantané du moment où le lien a été créé). Ces données ne sont pas enregistrées sur cet appareil.</p></div>`;
  else{S=load();$("#src").innerHTML=`<div class="card noprint"><p style="margin:0 0 8px">Ce suivi montre les progrès enregistrés <b>sur cet appareil</b>. Pour le voir depuis un autre appareil (par exemple ton téléphone), crée un lien et envoie-le-toi.</p><div class="row"><button class="btn green" id="lk">🔗 Créer un lien de suivi</button><button class="btn alt" onclick="window.print()">🖨️ Imprimer</button></div><p class="hint" id="lkm" role="status"></p></div>`;
   $("#lk").onclick=async()=>{const u=await makeLink();try{await navigator.clipboard.writeText(u);$("#lkm").textContent="✅ Lien copié ! Colle-le dans un message ou un e-mail. Il contient les résultats : ne le partage qu'avec des personnes de confiance."}catch(e){$("#lkm").innerHTML="Copie ce lien : <input class='txt' style='width:100%' readonly value='"+u+"'>"}}}
  render();
