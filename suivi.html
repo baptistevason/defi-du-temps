@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Suivi des progrès – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/style.css?v=20261130b">
 <style>
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
 .kpi{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px;text-align:center}.kpi b{display:block;font-size:1.7rem}
@@ -27,8 +27,8 @@ svg text{font-family:inherit;font-size:11px;fill:#475569}
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130a"></script>
-<script src="js/evals-data.js?v=20261130a"></script>
+<script src="js/common.js?v=20261130b"></script>
+<script src="js/evals-data.js?v=20261130b"></script>
 <script>
 shell("parents","Voici les progrès réalisés.");
 const b64u=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -43,7 +43,7 @@ function clean(d){const o={name:"",scores:{},plan:{},hist:[],lessons:{},days:[],
  (d.hist||[]).forEach(x=>{if(x&&typeof x.id==="string"&&num(x.sc)&&num(x.n)&&x.n&&typeof x.d==="string"&&typeof (x.t||0)==="number")o.hist.push({id:x.id,sc:x.sc,n:x.n,d:x.d.slice(0,10),t:x.t||0})});
  for(const k in (d.lessons||{}))if(typeof d.lessons[k]==="string")o.lessons[k]=d.lessons[k];
  (d.days||[]).forEach(x=>{if(typeof x==="string")o.days.push(x.slice(0,10))});
- for(const k in (d.games||{})){const g=d.games[k];if(g&&num(g.best)&&num(g.plays))o.games[k]={plays:g.plays,best:g.best,bestLabel:String(g.bestLabel||g.best).slice(0,40),last:g.last}}
+ for(const k in (d.games||{})){const g=d.games[k];if(g&&num(g.best)&&num(g.plays))o.games[k]={plays:g.plays,best:g.best,bestLabel:String(g.bestLabel||g.best).slice(0,40),last:g.last,extra:{duelWins:num((g.extra||{}).duelWins)?g.extra.duelWins:0}}}
  return o}
 function mini(d){return{name:d.name,scores:d.scores,lessons:d.lessons,days:d.days.slice(-120),games:d.games,hist:d.hist.slice(-150)}}
 async function makeLink(){const j=JSON.stringify(mini(S));let pre="p.",bytes=new TextEncoder().encode(j);
@@ -90,7 +90,7 @@ function render(first){
  const todo=ids.length===0?"Rien à signaler : aucune évaluation n'a encore été faite.":weak.length?"À revoir avec lui : <b>"+weak.map(esc).join("</b>, <b>")+"</b> (meilleur score sous 60 %).":"Aucune évaluation sous 60 % : bravo !";
  h+=`<div class="card" style="margin:12px 0;background:#FEF9C3"><h3 style="margin-top:0">🎯 Points d'attention</h3><p style="margin:0">${todo}</p></div>`;
  /* jeux */
- h+=`<div class="card" style="margin:12px 0;border-top:12px solid #0F766E"><h3 style="margin-top:0;color:#0F766E">🧠 Jeux d'attention</h3><table class="sv"><tr><th>Jeu</th><th>Parties</th><th>Record</th><th>Dernière partie</th></tr>${GAMES.map(g=>{const x=S.games[g.k];return `<tr><td>${g.e} ${g.t}</td><td>${x?x.plays:0}</td><td>${x?esc(x.bestLabel):"–"}</td><td>${x&&x.last?fd(x.last):"–"}</td></tr>`}).join("")}</table></div>`;
+ h+=`<div class="card" style="margin:12px 0;border-top:12px solid #0F766E"><h3 style="margin-top:0;color:#0F766E">🧠 Jeux d'attention</h3><table class="sv"><tr><th>Jeu</th><th>Parties</th><th>Record</th><th>Victoires vs Robo</th><th>Dernière partie</th></tr>${GAMES.map(g=>{const x=S.games[g.k];return `<tr><td>${g.e} ${g.t}</td><td>${x?x.plays:0}</td><td>${x?esc(x.bestLabel):"–"}</td><td>${x&&x.extra&&x.extra.duelWins?x.extra.duelWins:0}</td><td>${x&&x.last?fd(x.last):"–"}</td></tr>`}).join("")}</table></div>`;
  /* leçons */
  h+=`<p class="hint">📖 Leçons lues : ${Object.keys(S.lessons).length}/${TOPICS.length}</p>`;
  $("#out").innerHTML=h;

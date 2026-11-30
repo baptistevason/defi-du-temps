@@ -210,3 +210,12 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.9rem}
 .key{min-height:64px;font-size:1.6rem;font-weight:800;border:3px solid var(--ink);border-radius:14px;background:#FFD93D;box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .key.alt{background:#fff}.key.ok{background:#BDEFCB}.key:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){.mcard .face{transition:none}.cell.shake{animation:none}}
+
+/* Duel Robo / niveaux supplémentaires */
+.duelbox{margin-top:12px;background:#EEF2FF}
+.duelbox select{font-size:1rem;padding:6px;border:3px solid var(--ink);border-radius:10px;background:#fff}
+.pads.p6{grid-template-columns:repeat(3,1fr);max-width:480px}
+.pads.p6 .pad{min-height:90px}
+.cell.robo{background:#DBEAFE;border-color:#2563EB}
+.cell.robo::after{content:"🤖";font-size:.5em;position:absolute}
+.cell{position:relative}

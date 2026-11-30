@@ -25,6 +25,7 @@ const GAMES=[
  {k:"consignes",t:"Le chef a dit",e:"📋",page:"jeu-consignes.html",sub:"Lis la consigne et fais exactement ce qui est demandé",trains:"Respect des consignes · lecture attentive",unit:"niveau"},
  {k:"chasse",t:"La grande chasse",e:"🔍",page:"jeu-chasse.html",sub:"Trouve tous les intrus cachés dans la grille",trains:"Attention sélective · patience",unit:"niveau"},
  {k:"nombres",t:"Les nombres secrets",e:"🔢",page:"jeu-nombres.html",sub:"Retiens les chiffres et redis-les",trains:"Mémoire des nombres · écoute",unit:"chiffres"}];
+function duelTotal(){return Object.values(S.games||{}).reduce((a,g)=>a+((g.extra||{}).duelWins||0),0)}
 function recordGame(k,score,label,extra){S=load();const g=S.games[k]||{plays:0,best:0};g.plays++;if(score>g.best){g.best=score;g.bestLabel=label||String(score)}g.last=today();if(extra)g.extra=Object.assign(g.extra||{},extra);S.games[k]=g;markDay();save()}
 const BLAGUES=[
  "Pourquoi le calendrier est stressé ? Parce que ses jours sont comptés !",
@@ -175,5 +176,7 @@ const BADGES=[
 ["chas","🔍","Œil de lynx","Réussir le niveau 3 de la grande chasse",()=>((S.games||{}).chasse||{best:0}).best>=3],
 ["nbs","🧮","Nombres secrets","Retenir 6 chiffres d'affilée",()=>((S.games||{}).nombres||{best:0}).best>=6],
 ["roit","👑","Roi des tables","Réussir (90 %) les 8 évaluations « une table à la fois » de niveau 1",()=>lv1("tablesUne").every(x=>okTest(x.id))],
+["duel1","🤖","Vainqueur de Robo","Gagner un duel contre Robo",()=>duelTotal()>=1],
+["duel5","🏆","Roi des duels","Gagner 5 duels contre Robo",()=>duelTotal()>=5],
 ["joueur","🎮","Joueur complet","Essayer les 5 jeux d'attention",()=>GAMES.every(g=>((S.games||{})[g.k]||{plays:0}).plays>0)]];
 function earned(){const o={};BADGES.forEach(b=>{try{if(b[4]())o[b[0]]=1}catch(e){}});return o}

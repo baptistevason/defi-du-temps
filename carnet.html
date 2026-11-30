@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Mon carnet de champion – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/style.css?v=20261130b">
 </head>
 <body>
 <div class="wrap">
@@ -40,8 +40,8 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130a"></script>
-<script src="js/evals-data.js?v=20261130a"></script>
+<script src="js/common.js?v=20261130b"></script>
+<script src="js/evals-data.js?v=20261130b"></script>
 <script>
 shell("carnet","Regarde tout ce que tu as accompli !");
 var KEYS=["jours","mois","annee","romains","alphabet","phrases","nombres","animaux","futur","tables","final","tablesUne"],MK=TOPICS.map(function(o){return o.k});
@@ -65,7 +65,7 @@ function render(){
  var gm=S.games||{};
  $("#topics").innerHTML=SUBJECTS.map(function(m){var ks=KEYS.filter(function(k){return k!=="final"&&EVALS[k].s===m.k});
   return "<h3 style='color:"+m.col+";margin:18px 0 6px'>"+m.e+" "+m.t+"</h3>"+ks.map(tcardC).join("")}).join("")
-  +"<h3 style='color:#0F766E;margin:18px 0 6px'>🧠 Mes jeux d'attention</h3><div class='card'>"+GAMES.map(function(g){var x=gm[g.k];return "<div style='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:2px solid var(--line)'><b>"+g.e+" "+g.t+"</b><span class='hint'>"+(x?x.plays+" partie"+(x.plays>1?"s":"")+" · record : <b>"+esc(x.bestLabel||String(x.best))+"</b>":"pas encore essayé")+"</span></div>"}).join("")+"<p style='margin:10px 0 0'><a class='btn green' href='jeux.html'>🧠 Jouer</a></p></div>";
+  +"<h3 style='color:#0F766E;margin:18px 0 6px'>🧠 Mes jeux d'attention</h3><div class='card'>"+GAMES.map(function(g){var x=gm[g.k];return "<div style='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:2px solid var(--line)'><b>"+g.e+" "+g.t+"</b><span class='hint'>"+(x?x.plays+" partie"+(x.plays>1?"s":"")+" · record : <b>"+esc(x.bestLabel||String(x.best))+"</b>"+((x.extra&&x.extra.duelWins)?" · 🤖 "+x.extra.duelWins+" victoire"+(x.extra.duelWins>1?"s":""):""):"pas encore essayé")+"</span></div>"}).join("")+"<p style='margin:10px 0 0'><a class='btn green' href='jeux.html'>🧠 Jouer</a></p></div>";
  var ids=Object.keys(S.scores),imp=[];
  ids.forEach(function(id){var h=S.hist.filter(function(x){return x.id===id});if(h.length>1){var f=h[0],b=Math.max.apply(null,h.map(function(x){return x.sc}));if(b>f.sc)imp.push("<li><b>"+testTitle(id)+"</b> : "+f.sc+"/"+f.n+" au 1er essai → <b>"+b+"/"+f.n+"</b> maintenant (+"+(b-f.sc)+") 📈</li>")}});
  var last=S.hist.slice(-20);
@@ -103,7 +103,7 @@ $("#im").onchange=function(ev){
    (d.hist||[]).forEach(function(x){if(x&&typeof x.id==="string"&&num(x.sc)&&num(x.n)&&dstr(x.d)&&typeof x.t==="number"&&!seen[x.id+"|"+x.t]){S.hist.push({id:x.id,sc:x.sc,n:x.n,d:x.d,t:x.t});seen[x.id+"|"+x.t]=1;add++}});
    S.hist.sort(function(a,b){return a.t-b.t});S.hist=S.hist.slice(-600);
    Object.keys(d.lessons||{}).forEach(function(k){if(dstr(d.lessons[k])&&(!S.lessons[k]||d.lessons[k]<S.lessons[k]))S.lessons[k]=d.lessons[k]});
-   Object.keys(d.games||{}).forEach(function(k){var g=d.games[k];if(!g||!GAMES.some(function(x){return x.k===k})||!num(g.best)||!num(g.plays))return;var c=S.games[k];if(!c){S.games[k]={plays:g.plays,best:g.best,bestLabel:typeof g.bestLabel==="string"?g.bestLabel.slice(0,30):String(g.best),last:dstr(g.last)?g.last:today()};add++}else{if(g.best>c.best){c.best=g.best;c.bestLabel=typeof g.bestLabel==="string"?g.bestLabel.slice(0,30):String(g.best);add++}if(g.plays>c.plays)c.plays=g.plays}});
+   Object.keys(d.games||{}).forEach(function(k){var g=d.games[k];if(!g||!GAMES.some(function(x){return x.k===k})||!num(g.best)||!num(g.plays))return;var c=S.games[k];if(!c){S.games[k]={plays:g.plays,best:g.best,bestLabel:typeof g.bestLabel==="string"?g.bestLabel.slice(0,30):String(g.best),last:dstr(g.last)?g.last:today()};add++}else{if(g.best>c.best){c.best=g.best;c.bestLabel=typeof g.bestLabel==="string"?g.bestLabel.slice(0,30):String(g.best);add++}if(g.plays>c.plays)c.plays=g.plays}var ge=g.extra||{},ce=(S.games[k].extra=S.games[k].extra||{});["duelWins","lvl"].forEach(function(f){if(num(ge[f])&&ge[f]>(ce[f]||0))ce[f]=ge[f]})});
    (d.days||[]).forEach(function(x){if(dstr(x)&&S.days.indexOf(x)<0)S.days.push(x)});S.days.sort();S.days=S.days.slice(-400);
    Object.keys(d.plan||{}).forEach(function(k){if(d.plan[k]===true)S.plan[k]=true});
    save();render();$("#msg").textContent="✅ Sauvegarde rechargée : "+add+" élément(s) retrouvé(s). Rien n'a été effacé.";
