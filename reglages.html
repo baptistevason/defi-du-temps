@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Réglages – Le Défi du Temps</title>
+<link rel="stylesheet" href="css/style.css?v=20261130c">
+</head>
+<body>
+<div class="wrap">
+<div id="shell"></div>
+<main id="main">
+ <a class="btn alt noprint" href="parents.html">← Coin des parents</a>
+ <h1>⚙️ Réglages</h1>
+ <p class="hint">Ces réglages sont enregistrés sur cet appareil.</p>
+ <div class="card"><h3 style="margin-top:0">⏱️ Évaluations</h3>
+  <p><label for="tm"><b>Temps par réponse (niveau 2) :</b></label> <select id="tm"><option value="">10 secondes (normal)</option><option value="15">15 secondes</option><option value="20">20 secondes</option></select></p>
+  <p><label><input type="checkbox" id="inst"> <b>Corrigé après chaque question</b> (évaluations sans chrono)</label><br><span class="hint">Après chaque réponse, on voit tout de suite si c'est juste, avec l'explication.</span></p>
+ </div>
+ <div class="card" style="margin-top:12px"><h3 style="margin-top:0">🔊 Voix</h3>
+  <p><label><input type="checkbox" id="ar"> <b>Lire automatiquement chaque question</b> (évaluations sans chrono)</label></p>
+  <p><label for="rt"><b>Vitesse de la voix :</b></label> <select id="rt"><option value="0.6">Lente</option><option value="0.8">Normale</option><option value="1">Rapide</option></select></p>
+  <p class="row"><button class="btn" id="tf">🔊 Tester la voix française</button><button class="btn" id="te">🔊 Tester la voix anglaise</button></p><p id="vs" class="hint" role="status"></p>
+ </div>
+ <div class="card" style="margin-top:12px"><h3 style="margin-top:0">👀 Confort</h3>
+  <p><label for="fs"><b>Taille du texte :</b></label> <select id="fs"><option value="">Normale</option><option value="grand">Grande</option><option value="tres">Très grande</option></select></p>
+  <p><label><input type="checkbox" id="cm"> <b>Mode calme</b> : aucune animation (cartes, confettis…)</label></p>
+  <p><label for="rb"><b>Rythme de Robo (grande chasse) :</b></label> <select id="rb"><option value="">Normal</option><option value="1.8">Plus lent</option><option value="3">Très lent</option></select></p>
+ </div>
+</main>
+<footer>Le Défi du Temps · soutien scolaire CE2</footer>
+</div>
+<script src="js/common.js?v=20261130c"></script>
+<script>
+shell("parents","Réglages pour s'adapter à ton enfant.");
+const g=()=>{S=load();return S.set=S.set||{}};
+const put=(k,v)=>{const s=g();if(v===""||v===false||v===undefined)delete s[k];else s[k]=v;save();applySettings()};
+const st=g();
+$("#tm").value=st.timer||"";$("#inst").checked=!!st.instant;$("#ar").checked=!!st.autoread;$("#rt").value=st.rate||"0.8";$("#fs").value=st.font||"";$("#cm").checked=!!st.calm;$("#rb").value=st.robo||"";
+$("#tm").onchange=e=>put("timer",e.target.value?+e.target.value:"");
+$("#inst").onchange=e=>put("instant",e.target.checked);
+$("#ar").onchange=e=>put("autoread",e.target.checked);
+$("#rt").onchange=e=>put("rate",+e.target.value);
+$("#fs").onchange=e=>put("font",e.target.value);
+$("#cm").onchange=e=>put("calm",e.target.checked);
+$("#rb").onchange=e=>put("robo",e.target.value?+e.target.value:"");
+$("#tf").onclick=()=>speak("Bonjour ! Demain, nous serons au parc.","fr-FR");
+$("#te").onclick=()=>speak("Hello! My name is Tom.","en-GB");
+function vs(){try{const v=speechSynthesis.getVoices();const fr=v.some(x=>x.lang.toLowerCase().startsWith("fr")),en=v.some(x=>x.lang.toLowerCase().startsWith("en"));
+ $("#vs").textContent=v.length?"Voix française : "+(fr?"✅ trouvée":"❌ absente")+" · Voix anglaise : "+(en?"✅ trouvée":"❌ absente")+(fr&&en?"":" (installe des voix dans les réglages de l'appareil)"):"Voix : aucune information (essaie les boutons de test)."}catch(e){$("#vs").textContent="Ce navigateur ne sait pas lire à voix haute."}}
+vs();try{speechSynthesis.onvoiceschanged=vs}catch(e){}
+</script>
+</body>
+</html>

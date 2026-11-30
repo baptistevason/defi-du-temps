@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ma séance du jour – Le Défi du Temps</title>
+<link rel="stylesheet" href="css/style.css?v=20261130c">
+</head>
+<body>
+<div class="wrap">
+<div id="shell"></div>
+<main id="main">
+ <h1>⭐ Ma séance du jour</h1>
+ <p>Environ <b>10 à 15 minutes</b> : on révise, on apprend, on joue, puis on fait une vraie pause. Fais les étapes dans l'ordre, une seule à la fois.</p>
+ <div id="bk"></div>
+ <div id="steps"></div>
+ <div id="end"></div>
+ <p class="row noprint"><button class="btn alt" id="nw">🔄 Une autre séance</button></p>
+</main>
+<footer>Le Défi du Temps · soutien scolaire CE2</footer>
+</div>
+<script src="js/common.js?v=20261130c"></script>
+<script src="js/evals-data.js?v=20261130c"></script>
+<script>
+shell("seance","Une étape à la fois, tu vas y arriver !");
+const SK="defi-seance";
+const total=()=>Object.values(S.games||{}).reduce((a,g)=>a+g.plays,0);
+function weakTest(excl){S=load();
+ const cand=[];for(const o of TOPICS){const t=lv1(o.k).find(x=>!okTest(x.id));if(t&&t.id!==excl)cand.push({o,t,p:topicPct(o.k)})}
+ cand.sort((a,b)=>a.p-b.p);return cand[0]||null}
+function mkPlan(){S=load();const steps=[];
+ const due=dueErrors().length;
+ let ex=null;
+ if(due>0)steps.push({ty:"rev",ico:"🔁",t:"Je révise mes erreurs",d:due+" question"+(due>1?"s":"")+" à revoir",href:"evaluation.html?t=revision"});
+ else{const w=weakTest();if(w){ex=w.t.id;steps.push({ty:"eval",ico:w.o.e,t:"Évaluation : "+w.t.title,d:w.o.t,href:"evaluation.html?t="+w.o.k+"&k="+w.t.id})}
+  else steps.push({ty:"eval",ico:"⏱️",t:"Un défi chronométré",d:"Maths niveau 2",href:"evaluation.html?t=tables&k=tables-n2-2-5"})}
+ const un=TOPICS.find(o=>!S.lessons[o.k]);
+ if(un)steps.push({ty:"lesson",ico:un.e,t:"Leçon : "+un.t,d:un.sub,href:un.lesson});
+ else{const w=weakTest(ex);if(w)steps.push({ty:"eval",ico:w.o.e,t:"Évaluation : "+w.t.title,d:w.o.t,href:"evaluation.html?t="+w.o.k+"&k="+w.t.id});else steps.push({ty:"eval",ico:"🏆",t:"Un contrôle final",d:"Tout mélangé",href:"evaluations.html"})}
+ const g=GAMES.slice().sort((a,b)=>((S.games[a.k]||{last:""}).last||"").localeCompare((S.games[b.k]||{last:""}).last||""))[0];
+ steps.push({ty:"game",ico:g.e,t:"Jeu : "+g.t,d:g.sub,href:g.page});
+ steps.push({ty:"pause",ico:"☕",t:"Pause de 5 minutes",d:"Bois un verre d'eau, bouge un peu, regarde au loin"});
+ return {date:today(),base:{hist:S.hist.length,lessons:Object.keys(S.lessons).length,plays:total(),revs:S.revs||0},steps,paused:false,fin:false}}
+function getPlan(force){try{const p=JSON.parse(localStorage.getItem(SK)||"null");if(!force&&p&&p.date===today())return p}catch(e){}const p=mkPlan();localStorage.setItem(SK,JSON.stringify(p));return p}
+function savePlan(p){localStorage.setItem(SK,JSON.stringify(p))}
+function isDone(p,st){S=load();
+ if(st.ty==="rev")return (S.revs||0)>p.base.revs;
+ if(st.ty==="eval")return S.hist.length>p.base.hist;
+ if(st.ty==="lesson")return Object.keys(S.lessons).length>p.base.lessons;
+ if(st.ty==="game")return total()>p.base.plays;
+ return p.paused}
+let tm=null;
+function render(force){
+ const p=getPlan(force);$("#bk").innerHTML=backupBanner();
+ let cur=-1;const done=p.steps.map((st,i)=>isDone(p,st));
+ for(let i=0;i<p.steps.length;i++)if(!done[i]){cur=i;break}
+ $("#steps").innerHTML=p.steps.map((st,i)=>{const dn=done[i],isCur=i===cur;
+  const act=dn?"":st.ty==="pause"?(isCur?'<button class="btn green" id="ps">☕ Lancer la pause</button>':""):(isCur?'<a class="btn big" href="'+st.href+'">Commencer →</a>':'<span class="hint">Après l\'étape précédente</span>');
+  return '<div class="card stepc'+(dn?" done":"")+'" style="'+(isCur?"border-color:var(--futur);":"")+'"><span class="no">'+(dn?"✅":(i+1)+"️⃣")+'</span><div style="flex:1"><b>'+st.ico+" "+esc(st.t)+'</b><br><span class="hint">'+esc(st.d)+'</span><div id="pc"></div></div><div>'+act+'</div></div>'}).join("");
+ const ps=$("#ps");if(ps)ps.onclick=()=>pause(p);
+ if(cur===-1){if(!p.fin){S=load();if(S.seances.indexOf(today())<0)S.seances.push(today());markDay();save();p.fin=true;savePlan(p);confetti()}
+  $("#end").innerHTML='<div class="card" style="text-align:center;background:#C9F2D3"><div class="bigemo">🎉</div><h2>Séance terminée, bravo !</h2><p class="prompt">Tu as bien travaillé. C\'est assez pour aujourd\'hui : va jouer dehors !</p><a class="btn" href="carnet.html">🏅 Voir mon carnet</a></div>'}
+ else $("#end").innerHTML=""}
+function pause(p){let s=300;const el=$("#pc");const stop=()=>{clearInterval(tm);p.paused=true;savePlan(p);render()};
+ el.innerHTML='<p class="bignum" id="cd" style="font-size:2.4rem">5:00</p><button class="btn alt" id="sk">J\'ai fini ma pause</button>';
+ $("#sk").onclick=stop;tm=setInterval(()=>{s--;$("#cd").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s<=0)stop()},1000)}
+$("#nw").onclick=()=>render(true);
+render(false);
+</script>
+</body>
+</html>

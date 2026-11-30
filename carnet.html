@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Mon carnet de champion – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="css/style.css?v=20261130c">
 </head>
 <body>
 <div class="wrap">
@@ -21,6 +21,7 @@
  <div id="topics"></div>
 
  <h2>📈 Mes progrès</h2>
+ <div id="bkb2"></div>
  <div id="prog"></div>
 
  <div id="dipwrap">
@@ -30,7 +31,7 @@
  </div>
 
  <p class="noprint"><a class="btn big" href="suivi.html">📈 Suivi détaillé pour les parents</a></p>
- <div class="card noprint" style="margin-top:22px">
+ <div class="card noprint" id="sauvegarde" style="margin-top:22px">
   <h3>💾 Sauvegarder mon travail</h3>
   <p>Ta progression est gardée dans le navigateur de cet appareil. Pour ne <b>jamais la perdre</b> (changement de téléphone ou d'ordinateur, navigateur nettoyé), enregistre un fichier de sauvegarde, puis recharge-le quand tu veux, sur n'importe quel appareil.</p>
   <div class="row"><button class="btn green" id="ex">💾 Télécharger ma sauvegarde</button>
@@ -40,8 +41,8 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130b"></script>
-<script src="js/evals-data.js?v=20261130b"></script>
+<script src="js/common.js?v=20261130c"></script>
+<script src="js/evals-data.js?v=20261130c"></script>
 <script>
 shell("carnet","Regarde tout ce que tu as accompli !");
 var KEYS=["jours","mois","annee","romains","alphabet","phrases","nombres","animaux","futur","tables","final","tablesUne"],MK=TOPICS.map(function(o){return o.k});
@@ -79,6 +80,7 @@ function render(){
  $("#dip").innerHTML="<div style='font-size:2.6rem'>🏆</div><h2>Diplôme du Défi du Temps</h2><p>décerné à</p><div class='nm'>"+(S.name?esc(S.name):"………………………")+"</div><p>pour son travail en CE2 : <b>"+L.name+"</b> (niveau "+L.n+", "+L.xp+" points)</p><p>"+(mm.length?"Thèmes maîtrisés : "+mm.map(function(k){return EVALS[k].e+" "+EVALS[k].title}).join(", "):"Thèmes en cours d'apprentissage : bravo pour ta persévérance !")+"</p><p>🎖️ "+nE+" médaille"+(nE>1?"s":"")+" · 📝 "+S.hist.length+" évaluations · 🔥 record de "+st.best+" jour"+(st.best>1?"s":"")+" de suite</p><p>Fait le "+frDate(today())+"</p>";
  $("#bk").textContent=S.lastExport?("Dernière sauvegarde téléchargée le "+frDate(S.lastExport)+"."):"Aucune sauvegarde téléchargée pour l'instant.";
 }
+$("#bkb2").innerHTML=backupBanner();
 render();
 $("#pr").onclick=function(){document.body.classList.add("pd");window.onafterprint=function(){document.body.classList.remove("pd")};window.print()};
 $("#ex").onclick=function(){
@@ -104,6 +106,9 @@ $("#im").onchange=function(ev){
    S.hist.sort(function(a,b){return a.t-b.t});S.hist=S.hist.slice(-600);
    Object.keys(d.lessons||{}).forEach(function(k){if(dstr(d.lessons[k])&&(!S.lessons[k]||d.lessons[k]<S.lessons[k]))S.lessons[k]=d.lessons[k]});
    Object.keys(d.games||{}).forEach(function(k){var g=d.games[k];if(!g||!GAMES.some(function(x){return x.k===k})||!num(g.best)||!num(g.plays))return;var c=S.games[k];if(!c){S.games[k]={plays:g.plays,best:g.best,bestLabel:typeof g.bestLabel==="string"?g.bestLabel.slice(0,30):String(g.best),last:dstr(g.last)?g.last:today()};add++}else{if(g.best>c.best){c.best=g.best;c.bestLabel=typeof g.bestLabel==="string"?g.bestLabel.slice(0,30):String(g.best);add++}if(g.plays>c.plays)c.plays=g.plays}var ge=g.extra||{},ce=(S.games[k].extra=S.games[k].extra||{});["duelWins","lvl"].forEach(function(f){if(num(ge[f])&&ge[f]>(ce[f]||0))ce[f]=ge[f]})});
+   (d.errs||[]).forEach(function(e){if(e&&typeof e.k==="string"&&e.q&&typeof e.q==="object"&&dstr(e.due)&&!S.errs.some(function(x){return x.k===e.k})&&S.errs.length<60){S.errs.push({k:e.k.slice(0,300),id:String(e.id||"").slice(0,40),q:e.q,due:e.due});add++}});
+   (d.seances||[]).forEach(function(x){if(dstr(x)&&S.seances.indexOf(x)<0)S.seances.push(x)});
+   if(num(d.fixed)&&d.fixed>(S.fixed||0))S.fixed=d.fixed;
    (d.days||[]).forEach(function(x){if(dstr(x)&&S.days.indexOf(x)<0)S.days.push(x)});S.days.sort();S.days=S.days.slice(-400);
    Object.keys(d.plan||{}).forEach(function(k){if(d.plan[k]===true)S.plan[k]=true});
    save();render();$("#msg").textContent="✅ Sauvegarde rechargée : "+add+" élément(s) retrouvé(s). Rien n'a été effacé.";

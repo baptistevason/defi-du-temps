@@ -26,6 +26,14 @@ const GAMES=[
  {k:"chasse",t:"La grande chasse",e:"🔍",page:"jeu-chasse.html",sub:"Trouve tous les intrus cachés dans la grille",trains:"Attention sélective · patience",unit:"niveau"},
  {k:"nombres",t:"Les nombres secrets",e:"🔢",page:"jeu-nombres.html",sub:"Retiens les chiffres et redis-les",trains:"Mémoire des nombres · écoute",unit:"chiffres"}];
 function duelTotal(){return Object.values(S.games||{}).reduce((a,g)=>a+((g.extra||{}).duelWins||0),0)}
+/* ----- Révision des erreurs ----- */
+function addDays(d,n){const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+function errKey(q){return (q.prompt||"")+"|"+JSON.stringify(q.answer)}
+function addErrors(id,qs){S=load();const have=new Set(S.errs.map(e=>e.k));qs.forEach(q=>{const k=errKey(q);if(!have.has(k)){S.errs.push({k:k,id:id,q:JSON.parse(JSON.stringify(q)),due:addDays(today(),2)});have.add(k)}});S.errs=S.errs.slice(-60);save()}
+function dueErrors(){S=load();return S.errs.filter(e=>e.due<=today())}
+function resolveErrors(okKeys,badKeys){S=load();S.fixed=(S.fixed||0)+S.errs.filter(e=>okKeys.includes(e.k)).length;S.errs=S.errs.filter(e=>!okKeys.includes(e.k));S.errs.forEach(e=>{if(badKeys.includes(e.k))e.due=addDays(today(),1)});S.revs=(S.revs||0)+1;markDay();save()}
+function backupDays(){S=load();if(S.hist.length<3)return null;if(!S.lastExport)return 999;return Math.round((Date.parse(today()+"T12:00:00Z")-Date.parse(S.lastExport+"T12:00:00Z"))/864e5)}
+function backupBanner(){const d=backupDays();return d!==null&&d>=14?'<a class="card bkb" href="carnet.html#sauvegarde">💾 <b>Pense à sauvegarder ta progression</b> '+(d===999?"(jamais sauvegardée)":"(dernière sauvegarde il y a "+d+" jours)")+' · <u>Sauvegarder →</u></a>':""}
 function recordGame(k,score,label,extra){S=load();const g=S.games[k]||{plays:0,best:0};g.plays++;if(score>g.best){g.best=score;g.bestLabel=label||String(score)}g.last=today();if(extra)g.extra=Object.assign(g.extra||{},extra);S.games[k]=g;markDay();save()}
 const BLAGUES=[
  "Pourquoi le calendrier est stressé ? Parce que ses jours sont comptés !",
@@ -41,7 +49,10 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
 function toRoman(n){const m=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];let r="";for(const [v,s] of m){while(n>=v){r+=s;n-=v}}return r}
-function speak(t,lang){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang||"fr-FR";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let _toasted=false;
+function toast(m){try{let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),6000)}catch(e){}}
+function voiceCheck(lang){try{const v=speechSynthesis.getVoices();if(v.length&&!_toasted&&!v.some(x=>x.lang.toLowerCase().startsWith((lang||"fr").slice(0,2).toLowerCase()))){_toasted=true;toast("🔇 Cet appareil n'a pas de voix pour cette langue. Les textes restent lisibles, mais le son peut manquer.")}}catch(e){}}
+function speak(t,lang){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang||"fr-FR";u.rate=((S.set||{}).rate)||.8;voiceCheck(u.lang);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function speakSeq(list,lang){try{speechSynthesis.cancel();list.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang=lang||"en-GB";u.rate=.7;speechSynthesis.speak(u)})}catch(e){}}
 /* Alphabet anglais : lettre, prononciation (écrite à la française), son lu par la synthèse, mot, image */
 const ALPHA=[["A","éï","ay","apple","🍎","pomme"],["B","bi","bee","ball","⚽","ballon"],["C","si","see","cat","🐱","chat"],["D","di","dee","dog","🐶","chien"],["E","i","ee","egg","🥚","œuf"],["F","èf","eff","fish","🐟","poisson"],["G","dji","jee","girl","👧","fille"],["H","éïtch","aitch","hat","🎩","chapeau"],["I","aï","eye","ice cream","🍦","glace"],["J","djéï","jay","juice","🧃","jus"],["K","kéï","kay","kite","🪁","cerf-volant"],["L","èl","el","lion","🦁","lion"],["M","èm","em","moon","🌙","lune"],["N","èn","en","nose","👃","nez"],["O","oh","oh","orange","🍊","orange"],["P","pi","pee","pen","🖊️","stylo"],["Q","kiou","queue","queen","👑","reine"],["R","ar","ar","rabbit","🐰","lapin"],["S","ès","ess","sun","☀️","soleil"],["T","ti","tee","tree","🌳","arbre"],["U","iou","you","umbrella","☂️","parapluie"],["V","vi","vee","van","🚐","camionnette"],["W","dabeul-iou","double you","water","💧","eau"],["X","èks","ex","xylophone","🎶","xylophone"],["Y","ouaï","why","yellow","💛","jaune"],["Z","zèd","zed","zebra","🦓","zèbre"]];
@@ -52,7 +63,7 @@ function confetti(){let c=$("#confetti");if(!c){c=document.createElement("div");
 
 /* Sauvegarde locale (facultative) */
 const KEY="defi-temps-v2";
-function load(){const d={name:"",scores:{},plan:{},hist:[],lessons:{},days:[],games:{}};try{return Object.assign(d,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return d}}
+function load(){const d={name:"",scores:{},plan:{},hist:[],lessons:{},days:[],games:{},errs:[],set:{},seances:[],revs:0,fixed:0};try{return Object.assign(d,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return d}}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function badge(sc){ // sc = {best,n}
@@ -64,8 +75,9 @@ function badge(sc){ // sc = {best,n}
 }
 
 /* En-tête commun */
-function shell(active,msg){try{var m=location.pathname.match(/lecon-([a-z]+)\.html/);if(active==="lecons"&&m)recordLesson(m[1])}catch(e){}
- const nav=[["index.html","home","🏠 Accueil"],["lecons.html","lecons","📖 Leçons"],["evaluations.html","evals","📝 Évaluations"],["jeux.html","jeux","🧠 Jeux"],["fiches.html","fiches","✏️ Fiches"],["carnet.html","carnet","🏅 Mon carnet"],["parents.html","parents","👨‍👩‍👦 Parents"]];
+function applySettings(){try{const s=S.set||{};document.body.style.fontSize=({grand:"21px",tres:"25px"})[s.font]||"";document.body.classList.toggle("calm",!!s.calm)}catch(e){}}
+function shell(active,msg){applySettings();try{var m=location.pathname.match(/lecon-([a-z]+)\.html/);if(active==="lecons"&&m)recordLesson(m[1])}catch(e){}
+ const nav=[["index.html","home","🏠 Accueil"],["seance.html","seance","⭐ Ma séance"],["lecons.html","lecons","📖 Leçons"],["evaluations.html","evals","📝 Évaluations"],["jeux.html","jeux","🧠 Jeux"],["fiches.html","fiches","✏️ Fiches"],["carnet.html","carnet","🏅 Mon carnet"],["parents.html","parents","👨‍👩‍👦 Parents"]];
  $("#shell").innerHTML=`<header>
   <svg id="mascot" viewBox="0 0 100 100" aria-hidden="true">
    <circle cx="24" cy="16" r="11" fill="#E63946" stroke="#1F2937" stroke-width="4"/><circle cx="76" cy="16" r="11" fill="#E63946" stroke="#1F2937" stroke-width="4"/>
@@ -178,5 +190,8 @@ const BADGES=[
 ["roit","👑","Roi des tables","Réussir (90 %) les 8 évaluations « une table à la fois » de niveau 1",()=>lv1("tablesUne").every(x=>okTest(x.id))],
 ["duel1","🤖","Vainqueur de Robo","Gagner un duel contre Robo",()=>duelTotal()>=1],
 ["duel5","🏆","Roi des duels","Gagner 5 duels contre Robo",()=>duelTotal()>=5],
+["seance1","⭐","Première séance","Terminer une séance du jour",()=>(S.seances||[]).length>=1],
+["seance5","🌟","Séances régulières","Terminer 5 séances du jour",()=>(S.seances||[]).length>=5],
+["revis","🔁","Réviseur","Corriger 5 erreurs grâce à la révision",()=>(S.fixed||0)>=5],
 ["joueur","🎮","Joueur complet","Essayer les 5 jeux d'attention",()=>GAMES.every(g=>((S.games||{})[g.k]||{plays:0}).plays>0)]];
 function earned(){const o={};BADGES.forEach(b=>{try{if(b[4]())o[b[0]]=1}catch(e){}});return o}

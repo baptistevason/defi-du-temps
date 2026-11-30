@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Les évaluations – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="css/style.css?v=20261130c">
 </head>
 <body>
 <div class="wrap">
@@ -15,14 +15,16 @@
  <h1>📝 Les évaluations</h1>
  <p>Ici, on teste ce qu'on a retenu. Tu réponds à toutes les questions, puis tu découvres ton <b>score</b> et le <b>corrigé</b> avec les explications. Tu peux refaire chaque évaluation autant de fois que tu veux : c'est le meilleur score qui compte !</p>
  <div class="tip"><b class="t">Pas encore sûr de toi ?</b> Retourne d'abord à la <a href="lecons.html"><b>leçon</b></a>. Pas de honte, tout le monde révise.</div>
+ <div id="revb"></div>
  <div id="list"></div>
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130b"></script>
-<script src="js/evals-data.js?v=20261130b"></script>
+<script src="js/common.js?v=20261130c"></script>
+<script src="js/evals-data.js?v=20261130c"></script>
 <script>
 shell("evals","Prêt pour l'évaluation ? Choisis un thème !");
+{const d=dueErrors().length,t=S.errs.length;if(t)$("#revb").innerHTML=`<a class="card bkb" style="background:#DBEAFE" href="evaluation.html?t=revision">🔁 <b>Réviser mes erreurs</b> : ${d?d+" question"+(d>1?"s":"")+" à revoir maintenant":"rien à revoir aujourd'hui ("+t+" gardée"+(t>1?"s":"")+" pour plus tard)"} · <u>Y aller →</u></a>`}
 const SUBJ_KEYS=["jours","mois","annee","romains","alphabet","phrases","nombres","animaux","futur","tables","tablesUne"];
 function testRow(k,x){const b=badge(S.scores[x.id]);const t=x.timer?`<span class="pill lv2">⏱️ Niveau 2 · ${x.timer} s</span> `:"";
  return `<div class="row" style="justify-content:space-between;padding:8px 0;border-top:2px solid var(--line)"><div><b>${x.title}</b><br><span class="hint">${x.desc}</span><br>${t}<span class="pill ${b.c}">${b.t}</span></div><a class="btn big" href="evaluation.html?t=${k}&k=${x.id}">${S.scores[x.id]?"Refaire":"Commencer"}</a></div>`}

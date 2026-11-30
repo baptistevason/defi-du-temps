@@ -239,7 +239,7 @@
   cells().forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(over||c.classList.contains("found")||c.classList.contains("robo"))return;
    if(intr.has(i)){c.classList.add("found");found++;stat();say("Bien vu !");check()}
    else{err++;c.classList.add("shake");later(()=>c.classList.remove("shake"),500);say("Regarde bien : celle-ci est comme les autres.")}});
-  if(ai){const base=[9000,6000,4000][AIL.findIndex(x=>x[0]===ai.name)]*(level>3?1.2:1);
+  if(ai){const base=[9000,6000,4000][AIL.findIndex(x=>x[0]===ai.name)]*(level>3?1.2:1)*(((S.set||{}).robo)||1);
    const step=()=>{if(over)return;later(()=>{if(over)return;const left=[...intr].filter(i=>!cells()[i].classList.contains("found")&&!cells()[i].classList.contains("robo"));if(!left.length)return;
     const i=pick(left);cells()[i].classList.add("robo");robo++;stat();say("🤖 "+ai.name+" a trouvé un intrus !");check();step()},base*(.7+Math.random()*.6))};step()}
  }

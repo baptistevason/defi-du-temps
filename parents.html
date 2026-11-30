@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Coin des parents – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="css/style.css?v=20261130c">
 </head>
 <body>
 <div class="wrap">
@@ -17,6 +17,7 @@
   <p><b>Partie 1 – Leçons :</b> explications, astuces, écoute des mots, exercices d'entraînement <u>sans note</u>.<br>
   <b>Partie 2 – Évaluations :</b> questions notées, score, corrigé détaillé et bouton pour retourner à la leçon si le score est faible.</p></div>
 
+ <p><a class="btn big alt" href="reglages.html">⚙️ Réglages (temps du chrono, voix, taille du texte, mode calme…)</a></p>
  <p><a class="btn big green" href="suivi.html">📈 Voir le suivi détaillé des progrès (courbes, évolution, jeux)</a></p>
  <h2>Progression</h2>
  <div class="card" id="prog"></div>
@@ -41,8 +42,8 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130b"></script>
-<script src="js/evals-data.js?v=20261130b"></script>
+<script src="js/common.js?v=20261130c"></script>
+<script src="js/evals-data.js?v=20261130c"></script>
 <script>
 shell("parents","Coin des parents : progression, plan et conseils.");
 $("#gtab").innerHTML="<tr><th>Jeu</th><th>Ce qu'il travaille</th><th>Parties</th><th>Record</th><th>Victoires vs Robo</th></tr>"+GAMES.map(g=>{const x=(load().games||{})[g.k];return `<tr><td>${g.e} ${g.t}</td><td>${g.trains}</td><td>${x?x.plays:0}</td><td>${x?esc(x.bestLabel||String(x.best)):"–"}</td><td>${x&&x.extra&&x.extra.duelWins?x.extra.duelWins:0}</td></tr>`}).join("");
@@ -101,7 +102,7 @@ const PLAN=[["Semaine 1","Jours & mois",[
  ["s7w","Week-end","🎲 Jeu en famille : « Demain, je serai… / j'aurai… / je ferai… » et deviner un animal en anglais"]]]];
 $("#plan").innerHTML=PLAN.map(([a,b,rows])=>`<div class="card" style="margin-top:12px"><h3>${a} – <span style="color:var(--romains)">${b}</span></h3>${rows.map(([id,d,t])=>`<label class="check"><input type="checkbox" data-id="${id}" ${S.plan[id]?"checked":""}><span><b>${d}</b> – ${t}</span></label>`).join("")}</div>`).join("");
 $$("#plan input").forEach(c=>c.onchange=()=>{S=load();S.plan[c.dataset.id]=c.checked;save()});
-$("#rz").onclick=()=>{if(confirm("Effacer toute la progression ?")){S=load();S.scores={};S.plan={};S.hist=[];S.lessons={};S.days=[];S.games={};save();location.reload()}};
+$("#rz").onclick=()=>{if(confirm("Effacer toute la progression ?")){S=load();S.scores={};S.plan={};S.hist=[];S.lessons={};S.days=[];S.games={};S.errs=[];S.seances=[];S.revs=0;S.fixed=0;save();location.reload()}};
 </script>
 </body>
 </html>
