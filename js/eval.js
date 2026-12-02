@@ -93,7 +93,7 @@
   const q=Q[i],a=A[i];if(a===null)return false;
   if(q.type==="choice")return a===q.answer;
   if(q.type==="compose")return a.join("")===q.answer.join("");
-  return a.toLowerCase()===q.answer;
+  return a.toLowerCase().replace(/[’`]/g,"'")===q.answer;
  }
  function shown(i){const q=Q[i],a=A[i];if(a===null)return "(pas de réponse)";return q.type==="compose"?a.join(q.free?"":" "):a}
  function good(i){const q=Q[i];return q.type==="compose"?q.answer.join(q.free?"":" "):q.answer}

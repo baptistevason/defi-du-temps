@@ -164,7 +164,7 @@ const EVALS={
   {id:"tables-n2-qcm",lvl:2,timer:10,title:"Niveau 2 · Choisis vite le bon résultat",desc:"10 questions, 10 secondes chacune",mk:()=>mulChoix([2,3,4,5,6,7,8,9],10)},
   {id:"tables-n2-eclair",lvl:2,timer:10,title:"Niveau 2 · Éclair : toutes les tables",desc:"15 calculs et trous, 10 secondes chacun",mk:()=>[...mulType([2,3,4,5,6,7,8,9],9),...mulTrous([2,3,4,5,6,7,8,9],6)]}]},
  final:{title:"Le contrôle final",e:"🏆",col:"var(--final)",lesson:"lecons.html",tests:[
-  {id:"final",s:"francais",title:"Contrôle final (tout mélangé)",desc:"23 questions : jours, mois, année, chiffres romains, futur",mk:()=>[...genJours(5),...genMois(5),...qaQ(5),...lire(3),...ecrireR(2),...futurQuiz(3)]},
+  {id:"final",s:"francais",title:"Contrôle final (tout mélangé)",desc:"32 questions : jours, mois, année, chiffres romains, futur, corps humain, portrait",mk:()=>[...genJours(5),...genMois(5),...qaQ(5),...lire(3),...ecrireR(2),...futurQuiz(3),...f2Quiz(3),...corpsOrtho(2),...portSens(2),...portOrtho(2)]},
   {id:"final-english",s:"anglais",title:"Contrôle final English (tout mélangé)",desc:"17 questions : alphabet, phrases, nombres, couleurs, animaux",mk:()=>[...alphaQuiz(3),...alphaEcoute(2),...phQuiz(3),...phEcoute(2),...phDialogue(2),...numQuiz(2),...colQuiz(1),...animQuiz(2)]},
   {id:"final-maths",s:"maths",title:"Contrôle final Maths (tout mélangé)",desc:"15 questions : les tables de multiplication",mk:()=>[...mulType([2,3,4,5],4),...mulType([6,7,8,9],4),...mulChoix([2,3,4,5,6,7,8,9],3),...mulTrous([2,3,4,5,6,7,8,9],2),...problemes(2)]}]}
 };
@@ -207,3 +207,79 @@ EVALS.futur={s:"francais",title:"Le futur : être, avoir, faire",e:"🚀",col:"v
  {id:"futur-ecrire",title:"J'écris les verbes au futur",desc:"8 verbes à écrire sans aide",mk:()=>futurEcrire(8)},
  {id:"futur-temps",title:"Passé, présent ou futur ?",desc:"8 phrases à classer",mk:()=>futurTemps(8)},
  {id:"futur-ordre",title:"Ordre et lettres",desc:"6 exercices : phrases et mots à reconstruire",mk:()=>futurOrdre()}]};
+
+/* ----- Français : le futur des verbes irréguliers ----- */
+const F2K=Object.keys(FUT2);
+function f2Q(){const v=pick(F2K),F=FUT2[v],p=pick(PERS);return{v,F,p,form:F.f[p[2]],pres:F.p[p[2]]}}
+const f2Stem=(x,blank)=>`Demain, ${subj2(x.F,x.p)}${blank} (${x.F.inf}) ${x.F.ctx}.`;
+const f2Fin=["ai","as","a","ons","ez","ont"];
+const f2Quiz=n=>Array.from({length:n},()=>{const x=f2Q();
+ const bad=[x.pres,x.F.inf+f2Fin[x.p[2]],...shuffle(x.F.f)].filter((w,i,a)=>w!==x.form&&a.indexOf(w)===i).slice(0,3);
+ return choiceQ(f2Stem(x,"<u>…</u>")+" Choisis la bonne forme au futur :",shuffle([x.form,...bad]),x.form,`${subj2(x.F,x.p)}${x.form} : « ${x.p[0]} » → ${x.form} (futur de ${x.F.inf}).`)});
+const f2Ecrire=n=>sub(F2K.flatMap(v=>PERS.map(p=>[v,p])),n).map(([v,p])=>{const F=FUT2[v];return{type:"type",silent:true,prompt:"Écris le verbe au futur : "+f2Stem({F,p},"…"),answer:F.f[p[2]],explain:`${subj2(F,p)}${F.f[p[2]]} ${F.ctx}.`}});
+const f2Inf=n=>Array.from({length:n},()=>{const x=f2Q();const others=sub(F2K.filter(v=>v!==x.v),3).map(v=>FUT2[v].inf);
+ return choiceQ(`Quel est l'infinitif du verbe « ${subj2(x.F,x.p)}${x.form} » ?`,shuffle([x.F.inf,...others]),x.F.inf,`« ${subj2(x.F,x.p)}${x.form} » est le futur du verbe ${x.F.inf}.`)});
+const F2SENT=[["Demain, nous irons au zoo.","au futur"],["Hier, il a pris le bus.","au passé"],["Je vais à l'école.","au présent"],["Tu viendras chez moi samedi.","au futur"],["Ils voulaient un chien.","au passé"],["Elle dira bonjour demain.","au futur"],["Nous prenons le train.","au présent"],["Vous pourrez jouer dehors.","au futur"],["Je voyais mes amis tous les jours.","au passé"],["Il voit un oiseau.","au présent"],["On ira à la plage cet été.","au futur"],["Elles font du judo.","au présent"],["Tu as voulu un gâteau.","au passé"],["Ils verront un beau film demain.","au futur"]];
+const f2Temps=n=>sub(F2SENT,n).map(s=>choiceQ(`Cette phrase est-elle au passé, au présent ou au futur ? <br><i>« ${s[0]} »</i>`,["au passé","au présent","au futur"],s[1],`« ${s[0]} » est ${s[1]}.`,true));
+const f2Ordre=()=>[...["Demain nous irons au parc","Samedi tu viendras chez moi","Elle prendra le bus demain","Ils verront un film ce soir"].map(s=>({type:"compose",prompt:"Remets les mots dans l'ordre pour faire une phrase au futur :",items:s.split(" "),answer:s.split(" "),explain:`La phrase : ${s}.`})),
+ letters("Remets les lettres dans l'ordre : voir au futur avec « nous » →","verrons"),letters("Remets les lettres dans l'ordre : pouvoir au futur avec « vous » →","pourrez")];
+EVALS.futur2={s:"francais",title:"Le futur : les verbes irréguliers",e:"🛸",col:"var(--futur2)",lesson:"lecon-futur2.html",tests:[
+ {id:"futur2-quiz",title:"Choisis la bonne forme",desc:"10 questions : faire, aller, dire, venir, pouvoir, voir, vouloir, prendre",mk:()=>f2Quiz(10)},
+ {id:"futur2-ecrire",title:"J'écris les verbes au futur",desc:"10 verbes à écrire sans aide",mk:()=>f2Ecrire(10)},
+ {id:"futur2-inf",title:"Retrouve l'infinitif",desc:"8 questions : de quel verbe s'agit-il ?",mk:()=>f2Inf(8)},
+ {id:"futur2-temps",title:"Passé, présent ou futur ?",desc:"8 phrases à classer",mk:()=>f2Temps(8)},
+ {id:"futur2-ordre",title:"Ordre et lettres",desc:"6 exercices : phrases et mots à reconstruire",mk:()=>f2Ordre()},
+ {id:"futur2-eclair",lvl:2,timer:10,title:"Niveau 2 · Éclair : le futur irrégulier",desc:"10 verbes à écrire, 10 secondes chacun",mk:()=>f2Ecrire(10)}]};
+
+/* ----- Orthographe : le corps humain ----- */
+const BODY_T=BODY.filter(b=>!/[œ ]/.test(b[1]));
+const corpsQuiz=n=>sub(BODY,n).map(b=>choiceQ(`De quelle partie du corps parle-t-on ?<br><i>${b[2]}</i>`,shuffle([b[0],...sub(BODY.filter(x=>x!==b),3).map(x=>x[0])]),b[0],`${b[2]} C'est ${b[0]}.`));
+const BSPELL={"tête":["tète","têtte","taite"],cheveux:["cheveu","chevaux","chevaus"],yeux:["yeus","ieux","yeu"],cou:["coup","coût","coud"],bras:["bra","brat","brats"],"épaule":["épole","épaulle","époule"],coude:["coud","couds","coulde"],ventre:["vantre","ventr","vendre"],main:["min","mein","maint"],jambe:["jamb","janbe","jembe"],genou:["genoux","jenou","genout"],cheville:["chevile","chéville","cheveille"],pied:["pié","piet","pieds"],orteils:["ortais","orteille","orteuils"],front:["fron","frond","fronc"],sourcils:["sourcis","sourcills","sourcilles"],oreilles:["oreiles","oraille","oreuilles"],nez:["né","nés","nai"],joue:["jou","joux","jouhe"],bouche:["bouch","bousche","bouhe"],menton:["manton","menthon","mentons"],phalanges:["falanges","phalanjes","phallanges"],ongle:["onle","ongl","ongles"],doigt:["doit","doig","doigd"]};
+const corpsOrtho=n=>sub(BODY.filter(b=>BSPELL[b[1]]),n).map(b=>{const art=b[0].slice(0,b[0].length-b[1].length);
+ return choiceQ(`Une seule écriture est correcte. Laquelle ?<br><i>${b[2]}</i>`,shuffle([b[0],...BSPELL[b[1]].map(w=>art+w)]),b[0],`On écrit : ${b[0]}.`)});
+const corpsDictee=n=>sub(BODY_T,n).map(b=>typed("Écris le mot que tu entends (clique sur 🔊) :",b[1]));
+const corpsIndice=n=>sub(BODY_T,n).map(b=>({type:"type",silent:true,prompt:`Écris le mot qui correspond :<br><i>${b[2]}</i>`,answer:b[1],explain:`C'est ${b[0]}.`}));
+const FAMQ=[
+ ["Quel mot est de la même famille que « bras » ?","brassard",["braise","brosse","bravo"],"Un brassard se porte autour du bras."],
+ ["Quel mot n'est PAS de la famille de « bras » ?","la braise",["brasser","le brassage","embrasser"],"Brasser, brassage et embrasser viennent de « bras ». La braise n'a aucun lien."],
+ ["Quel verbe de la famille de « bras » veut dire « serrer dans ses bras » ?","embrasser",["embrouiller","embarquer","emballer"],"Embrasser contient « bras »."],
+ ["Quel mot est de la même famille que « main » ?","manuel",["marin","matin","demain"],"Un travail manuel se fait avec les mains."],
+ ["Quel mot est de la même famille que « dent » ?","dentiste",["dessin","dame","danse"],"Le dentiste soigne les dents."],
+ ["« Un piéton » est de la famille de quel mot ?","pied",["pion","pipe","pile"],"Un piéton marche sur ses pieds."]];
+const famQ=n=>sub(FAMQ,n).map(([q,a,w,e])=>choiceQ(q,shuffle([a,...w]),a,e));
+const SENS_COEUR=["un organe du corps","un dessin en forme de cœur","le centre, le milieu","avec beaucoup d'application et de passion"];
+const COEUR=[["Mon cœur bat plus vite quand je cours.",0],["Il a dessiné un cœur sur sa lettre.",1],["Elle habite au cœur de la ville.",2],["Il a mis tout son cœur dans la réalisation de cette œuvre.",3],["Le médecin écoute le cœur du malade.",0],["Le cœur de la forêt est très sombre.",2],["Elle a dessiné un cœur rouge sur son cahier.",1],["Il a fait ce gâteau avec tout son cœur.",3]];
+const coeurQ=n=>sub(COEUR,n).map(([s,a])=>choiceQ(`Que veut dire le mot « cœur » dans cette phrase ?<br><i>${s}</i>`,shuffle(SENS_COEUR),SENS_COEUR[a],`Ici, « cœur » veut dire : ${SENS_COEUR[a]}.`));
+const corpsOrdre=()=>[...["Le coude est au milieu du bras","Il met une chaussure sur le pied","Elle a mal à la cheville","Le menton est sous la bouche"].map(s=>({type:"compose",prompt:"Remets les mots dans l'ordre pour faire une phrase :",items:s.split(" "),answer:s.split(" "),explain:`La phrase : ${s}.`})),
+ ...["cheville","épaule","sourcils","orteils"].map(w=>{const b=BODY.find(x=>x[1]===w);return letters(`Remets les lettres dans l'ordre : <i>${b[2]}</i>`,w)})];
+EVALS.corps={s:"francais",title:"Orthographe : le corps humain",e:"🧍",col:"var(--corps)",lesson:"lecon-corps.html",tests:[
+ {id:"corps-quiz",title:"Quelle partie du corps ?",desc:"10 devinettes",mk:()=>corpsQuiz(10)},
+ {id:"corps-ortho",title:"Choisis la bonne orthographe",desc:"10 mots : une seule écriture est correcte",mk:()=>corpsOrtho(10)},
+ {id:"corps-dictee",title:"Dictée des mots du corps",desc:"8 mots à écrire en les écoutant",mk:()=>corpsDictee(8)},
+ {id:"corps-indice",title:"Devine et écris",desc:"8 mots à écrire à partir d'un indice",mk:()=>corpsIndice(8)},
+ {id:"corps-famille",title:"Familles de mots et « cœur »",desc:"8 questions : bras, main, dent, pied et le mot cœur",mk:()=>[...famQ(4),...coeurQ(4)]},
+ {id:"corps-ordre",title:"Ordre et lettres",desc:"8 exercices : phrases et mots à reconstruire",mk:()=>corpsOrdre()}]};
+
+/* ----- Orthographe : décrire une personne ----- */
+const PSENS=PORTRAIT.filter(w=>w[2]!=="couleur");
+const portSens=n=>sub(PSENS,n).map((w,i)=>{const o=sub(PSENS.filter(x=>x!==w&&x[2]!==w[2]),3);
+ return i%2===0?choiceQ(`Que veut dire « ${w[0]} » ?`,shuffle([w[1],...o.map(x=>x[1])]),w[1],`${w[0]} : ${w[1]}.`)
+  :choiceQ(`Quel mot veut dire « ${w[1]} » ?`,shuffle([w[0],...o.map(x=>x[0])]),w[0],`${w[0]} : ${w[1]}.`)});
+const PCONTR=[["frisés","lisses",["chauve","épais","rares"]],["bouclés","raides",["chauve","épais","clairsemés"]],["rares","abondants",["lisses","crépus","raides"]],["clairsemés","épais",["bouclés","lisses","chauve"]],["maigre","gros",["frêle","menu","chétif"]],["chétif","robuste",["menu","frêle","svelte"]],["frêle","vigoureux",["maigre","menu","squelettique"]],["menu","corpulent",["frêle","chétif","svelte"]],["squelettique","obèse",["maigre","menu","chétif"]],["gras","maigre",["robuste","trapu","vigoureux"]],["robuste","chétif",["corpulent","rond","trapu"]]];
+const portContr=n=>sub(PCONTR,n).map(([w,a,o])=>choiceQ(`Quel est le contraire de « ${w} » ?`,shuffle([a,...o]),a,`Le contraire de « ${w} » est « ${a} ».`));
+const PSPELL={"frisés":["frizés","frisès","frissés"],"crépus":["crèpus","crépuss","krépus"],"bouclés":["boucklés","bouclets","boucléz"],lisses:["lices","lises","lissez"],raides:["raids","rèdes","raîdes"],"clairsemés":["clairsemmés","clèrsemés","clair-semés"],chauve:["chôve","chauvve","chaube"],abondants:["abondans","habondants","abonddants"],"épais":["épès","épait","épaix"],blond:["blon","blont","blonnd"],"châtain":["chatain","châtin","chatin"],brun:["brin","brum","bru"],roux:["rou","rous","rouxe"],grisonnant:["grisonant","grisonnent","grizonnant"],globuleux:["globuleu","globulleux","globuleus"],"cernés":["cernets","cèrnés","cernéz"],noisette:["noizette","noisète","noissette"],marron:["maron","marrons","marronn"],vairon:["verron","vairont","vérond"],maigre:["mègre","maigr","maigrre"],maigrichon:["maigrisson","maigrichan","maigrichone"],squelettique:["skelettique","squelettic","squellettique"],menu:["menut","mennu","meunu"],"chétif":["chétiff","chetif","cheutif"],svelte:["svelt","selte","svèlte"],"frêle":["frele","frèle","fraile"],gras:["gra","grat","grass"],gros:["gro","grot","grots"],rond:["ron","rom","ront"],"obèse":["obése","obaise","hobèse"],corpulent:["corpulant","corpullent","korpulent"],robuste:["rosbuste","robust","robusste"],trapu:["trappu","trapud","trapux"],vigoureux:["vigoureu","vigouroux","vigoureus"]};
+const portOrtho=n=>sub(PORTRAIT.filter(w=>PSPELL[w[0]]),n).map(w=>choiceQ(`Quel mot est bien écrit ?<br><i>${w[1]}</i>`,shuffle([w[0],...PSPELL[w[0]]]),w[0],`On écrit : ${w[0]}.`));
+const portDictee=n=>sub(PORTRAIT.filter(w=>!/ /.test(w[0])),n).map(w=>typed("Écris le mot que tu entends (clique sur 🔊) :",w[0]));
+const portExpr=()=>[...EXPR.map(([e,s])=>choiceQ(`Que veut dire l'expression « ${e} » ?`,shuffle([s,...EXPR.filter(x=>x[0]!==e).map(x=>x[1]),"être très fatigué"]),s,`« ${e} » : ${s}.`)),
+ choiceQ("Complète l'expression : « en un clin d'… »",shuffle(["œil","ongle","genou","coude"]),"œil","On dit « en un clin d'œil »."),
+ choiceQ("Complète l'expression : « sauter aux … »",shuffle(["yeux","pieds","genoux","coudes"]),"yeux","On dit « sauter aux yeux »."),
+ choiceQ("Complète l'expression : « ouvrir l'… »",shuffle(["œil","ongle","genou","coude"]),"œil","On dit « ouvrir l'œil ».")];
+const portOrdre=()=>[...["Elle a les cheveux bouclés et les yeux noisette","Mon voisin est chauve et très robuste","Le petit garçon est menu et chétif","Il a un œil bleu et un œil vert"].map(s=>({type:"compose",prompt:"Remets les mots dans l'ordre pour faire une phrase :",items:s.split(" "),answer:s.split(" "),explain:`La phrase : ${s}.`})),
+ letters("Remets les lettres dans l'ordre : des yeux bien ronds qui ressortent →","globuleux"),letters("Remets les lettres dans l'ordre : fort et plein d'énergie →","vigoureux")];
+EVALS.portrait={s:"francais",title:"Orthographe : décrire une personne",e:"🧑‍🎨",col:"var(--portrait)",lesson:"lecon-portrait.html",tests:[
+ {id:"portrait-sens",title:"Que veut dire ce mot ?",desc:"10 questions sur les cheveux, les yeux et le corps",mk:()=>portSens(10)},
+ {id:"portrait-contraires",title:"Les contraires",desc:"8 mots dont il faut trouver le contraire",mk:()=>portContr(8)},
+ {id:"portrait-ortho",title:"Choisis la bonne orthographe",desc:"10 mots : un seul est bien écrit",mk:()=>portOrtho(10)},
+ {id:"portrait-dictee",title:"Dictée des mots du portrait",desc:"8 mots à écrire en les écoutant",mk:()=>portDictee(8)},
+ {id:"portrait-expr",title:"Les expressions",desc:"6 questions sur l'œil et les yeux",mk:()=>portExpr()},
+ {id:"portrait-ordre",title:"Ordre et lettres",desc:"6 exercices : phrases et mots à reconstruire",mk:()=>portOrdre()}]};

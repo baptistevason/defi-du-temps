@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Leçon : les animaux en anglais – Le Défi du Temps</title>
-<link rel="stylesheet" href="css/style.css?v=20261130d">
+<link rel="stylesheet" href="css/style.css?v=20261202a">
 </head>
 <body>
 <div class="wrap">
@@ -59,7 +59,7 @@
 </main>
 <footer>Le Défi du Temps · soutien scolaire CE2</footer>
 </div>
-<script src="js/common.js?v=20261130d"></script>
+<script src="js/common.js?v=20261202a"></script>
 <script>
 shell("lecons","Hello ! On découvre les animaux en anglais !");
 $("#groups").innerHTML=ANIM_GROUPS.map(([g,t])=>`<h3>${t}</h3><div class="agrid">${ANIM.filter(a=>a[4]===g).map(a=>`<button class="ncard" data-speak="${a[0]}" data-lang="en-GB"><span class="d" style="font-size:2.4rem">${a[2]}</span><b>${a[0]}</b><span>${a[1]}</span><span style="font-size:.8rem">🗣️ ${a[3]}</span></button>`).join("")}</div>`).join("");

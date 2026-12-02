@@ -13,10 +13,13 @@ const TOPICS=[
  {k:"nombres",s:"anglais",t:"English : numbers & colours",e:"🔢",col:"var(--nombres)",sub:"Compter jusqu'à 20 et dire les couleurs",lesson:"lecon-nombres.html"},
  {k:"tables",s:"maths",t:"Maths : les tables de multiplication",e:"✖️",col:"var(--tables)",sub:"Apprendre les tables de 2 à 9 et les retenir",lesson:"lecon-tables.html"},
  {k:"animaux",s:"anglais",t:"English : the animals",e:"🐻",col:"var(--animaux)",sub:"Ours, oiseau, grenouille, cheval… en anglais",lesson:"lecon-animaux.html"},
- {k:"futur",s:"francais",t:"Le futur : être, avoir, faire",e:"🚀",col:"var(--futur)",sub:"Conjuguer 3 verbes très importants au futur",lesson:"lecon-futur.html"}
+ {k:"futur",s:"francais",t:"Le futur : être, avoir, faire",e:"🚀",col:"var(--futur)",sub:"Conjuguer 3 verbes très importants au futur",lesson:"lecon-futur.html"},
+ {k:"futur2",s:"francais",t:"Le futur : les verbes irréguliers",e:"🛸",col:"var(--futur2)",sub:"faire, aller, dire, venir, pouvoir, voir, vouloir, prendre",lesson:"lecon-futur2.html"},
+ {k:"corps",s:"francais",t:"Orthographe : le corps humain",e:"🧍",col:"var(--corps)",sub:"Écrire les parties du corps, les mots de la famille de « bras » et le mot « cœur »",lesson:"lecon-corps.html"},
+ {k:"portrait",s:"francais",t:"Orthographe : décrire une personne",e:"🧑‍🎨",col:"var(--portrait)",sub:"Cheveux, yeux, corps : les bons mots, leurs contraires et des expressions",lesson:"lecon-portrait.html"}
 ];
 const SUBJECTS=[
- {k:"francais",t:"Français",e:"✍️",col:"#C2410C",sub:"Jours, mois et verbes au futur"},
+ {k:"francais",t:"Français",e:"✍️",col:"#C2410C",sub:"Jours, mois, verbes au futur, corps et portrait"},
  {k:"maths",t:"Maths",e:"🔢",col:"#4338CA",sub:"Calendrier, chiffres romains, tables de multiplication"},
  {k:"anglais",t:"English",e:"🇬🇧",col:"#0E7490",sub:"Alphabet, phrases, nombres, couleurs et animaux"}];
 const GAMES=[
@@ -76,7 +79,7 @@ function badge(sc){ // sc = {best,n}
 
 /* En-tête commun */
 function applySettings(){try{const s=S.set||{};document.body.style.fontSize=({grand:"21px",tres:"25px"})[s.font]||"";document.body.classList.toggle("calm",!!s.calm)}catch(e){}}
-function shell(active,msg){applySettings();try{var m=location.pathname.match(/lecon-([a-z]+)\.html/);if(active==="lecons"&&m)recordLesson(m[1])}catch(e){}
+function shell(active,msg){applySettings();try{var m=location.pathname.match(/lecon-([a-z0-9]+)\.html/);if(active==="lecons"&&m)recordLesson(m[1])}catch(e){}
  const nav=[["index.html","home","🏠 Accueil"],["seance.html","seance","⭐ Ma séance"],["lecons.html","lecons","📖 Leçons"],["evaluations.html","evals","📝 Évaluations"],["jeux.html","jeux","🧠 Jeux"],["fiches.html","fiches","✏️ Fiches"],["carnet.html","carnet","🏅 Mon carnet"],["parents.html","parents","👨‍👩‍👦 Parents"]];
  $("#shell").innerHTML=`<header>
   <svg id="mascot" viewBox="0 0 100 100" aria-hidden="true">
@@ -100,7 +103,7 @@ function initCopycat(el){
  const lang=el.dataset.lang||"fr-FR",en=lang.startsWith("en");
  const words=el.dataset.words.split(el.dataset.sep||",");let i=0,ph="look";
  const speak=t=>window.speak(t,lang);
- const norm=s=>en?s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim():s;
+ const norm=s=>en?s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim():s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim();
  function draw(){
   const w=words[i];
   if(ph==="look"){el.innerHTML=`<div class="hint">Étape 1 – Je <b>regarde</b> bien le mot (mot ${i+1}/${words.length})</div><div class="cc-word">${w}</div><div class="row" style="justify-content:center"><button class="btn alt" data-s>🔊 Écouter</button><button class="btn big" data-n>🙈 Je cache le mot</button></div>`;
@@ -144,6 +147,60 @@ const FUT={
  etre:{inf:"être",f:["serai","seras","sera","serons","serez","seront"],p:["suis","es","est","sommes","êtes","sont"],ctx:"à l'école"},
  avoir:{inf:"avoir",f:["aurai","auras","aura","aurons","aurez","auront"],p:["ai","as","a","avons","avez","ont"],ctx:"un nouveau jeu"},
  faire:{inf:"faire",f:["ferai","feras","fera","ferons","ferez","feront"],p:["fais","fais","fait","faisons","faites","font"],ctx:"du vélo"}};
+/* Le futur : verbes irréguliers (faire, aller, dire, venir, pouvoir, voir, vouloir, prendre) */
+const FUT2={
+ faire:{inf:"faire",rad:"fe",f:["ferai","feras","fera","ferons","ferez","feront"],p:["fais","fais","fait","faisons","faites","font"],ctx:"du vélo"},
+ aller:{inf:"aller",rad:"i",f:["irai","iras","ira","irons","irez","iront"],p:["vais","vas","va","allons","allez","vont"],ctx:"au parc"},
+ dire:{inf:"dire",rad:"di",f:["dirai","diras","dira","dirons","direz","diront"],p:["dis","dis","dit","disons","dites","disent"],ctx:"bonjour"},
+ venir:{inf:"venir",rad:"vien",f:["viendrai","viendras","viendra","viendrons","viendrez","viendront"],p:["viens","viens","vient","venons","venez","viennent"],ctx:"à la fête"},
+ pouvoir:{inf:"pouvoir",rad:"pou",f:["pourrai","pourras","pourra","pourrons","pourrez","pourront"],p:["peux","peux","peut","pouvons","pouvez","peuvent"],ctx:"jouer dehors"},
+ voir:{inf:"voir",rad:"ve",f:["verrai","verras","verra","verrons","verrez","verront"],p:["vois","vois","voit","voyons","voyez","voient"],ctx:"un film"},
+ vouloir:{inf:"vouloir",rad:"vou",f:["voudrai","voudras","voudra","voudrons","voudrez","voudront"],p:["veux","veux","veut","voulons","voulez","veulent"],ctx:"un gâteau"},
+ prendre:{inf:"prendre",rad:"pren",f:["prendrai","prendras","prendra","prendrons","prendrez","prendront"],p:["prends","prends","prend","prenons","prenez","prennent"],ctx:"le bus"}};
+const subj2=(F,p)=>p[0]==="je"?(/^[aeiouyéèê]/.test(F.f[0])?"j'":"je "):p[1]+" ";
+/* Le corps humain : [mot avec article, mot seul, indice] */
+const BODY=[
+ ["la tête","tête","On y trouve les yeux, le nez et la bouche.","corps"],
+ ["les cheveux","cheveux","Ils poussent sur la tête et on les coiffe.","corps"],
+ ["les yeux","yeux","On s'en sert pour voir.","corps"],
+ ["le cou","cou","Il relie la tête au reste du corps.","corps"],
+ ["le bras","bras","Il va de l'épaule à la main.","corps"],
+ ["l'épaule","épaule","Elle est tout en haut du bras.","corps"],
+ ["le coude","coude","On le plie au milieu du bras.","corps"],
+ ["le ventre","ventre","On y sent la faim quand on n'a pas mangé.","corps"],
+ ["la main","main","Elle a cinq doigts et sert à attraper.","corps"],
+ ["la jambe","jambe","On s'en sert pour marcher et courir.","corps"],
+ ["le genou","genou","Il plie au milieu de la jambe.","corps"],
+ ["la cheville","cheville","Elle relie la jambe au pied.","corps"],
+ ["le pied","pied","On met une chaussure dessus.","corps"],
+ ["les orteils","orteils","Ce sont les doigts du pied.","corps"],
+ ["le front","front","Il est au-dessus des sourcils.","visage"],
+ ["les sourcils","sourcils","Ils sont juste au-dessus des yeux.","visage"],
+ ["l'œil","œil","On l'ouvre le matin, on le ferme pour dormir.","visage"],
+ ["les oreilles","oreilles","On s'en sert pour entendre.","visage"],
+ ["le nez","nez","On sent les odeurs avec lui.","visage"],
+ ["la joue","joue","Elle est sur le côté du visage, sous l'œil.","visage"],
+ ["la bouche","bouche","On y a les dents et la langue.","visage"],
+ ["le menton","menton","Il est sous la bouche.","visage"],
+ ["les phalanges","phalanges","Ce sont les petits os qui forment chaque doigt.","main"],
+ ["l'ongle","ongle","Il protège le bout du doigt.","main"],
+ ["le doigt","doigt","Il y en a cinq au bout de chaque main.","main"],
+ ["le dos de la main","dos de la main","C'est le côté de la main opposé à la paume.","main"]];
+/* Décrire une personne : [mot, sens, groupe] */
+const PORTRAIT=[
+ ["frisés","qui font de petites vagues serrées","cheveux"],["crépus","très frisés, en petites boucles serrées","cheveux"],["bouclés","qui forment des boucles","cheveux"],
+ ["lisses","tout plats, sans boucle","cheveux"],["raides","bien droits, qui ne bouclent pas","cheveux"],
+ ["rares","peu nombreux","cheveux"],["clairsemés","peu nombreux et espacés","cheveux"],["chauve","qui n'a plus de cheveux","cheveux"],
+ ["abondants","très nombreux","cheveux"],["épais","nombreux et serrés","cheveux"],
+ ["blond","de couleur jaune clair","couleur"],["châtain","brun clair, entre le blond et le brun","couleur"],["brun","de couleur foncée","couleur"],["noir","de la couleur de la nuit","couleur"],
+ ["roux","de couleur orange cuivré","couleur"],["gris","de la couleur de la cendre","couleur"],["grisonnant","qui devient gris avec l'âge","couleur"],["poivre et sel","mélange de poils noirs et blancs","couleur"],
+ ["globuleux","bien ronds et qui ressortent","yeux"],["en amande","allongés, avec les bouts pointus","yeux"],["cernés","entourés d'un cercle sombre (fatigue)","yeux"],
+ ["marron","de la couleur du chocolat","yeuxc"],["noisette","entre le vert et le marron","yeuxc"],["vairon","d'un œil d'une couleur et de l'autre œil d'une autre couleur","yeuxc"],
+ ["maigre","qui a très peu de graisse","corps"],["maigrichon","un peu trop maigre","corps"],["squelettique","extrêmement maigre","corps"],["menu","petit et mince","corps"],
+ ["chétif","petit et faible","corps"],["svelte","mince et élancé","corps"],["frêle","fin et fragile","corps"],
+ ["gras","qui a beaucoup de graisse","corps"],["gros","large, de forte taille","corps"],["rond","un peu gros, tout en rondeurs","corps"],["obèse","très gros","corps"],
+ ["corpulent","de forte carrure","corps"],["robuste","solide, résistant","corps"],["trapu","court et large, solide","corps"],["vigoureux","fort et plein d'énergie","corps"]];
+const EXPR=[["ouvrir l'œil","faire très attention, être vigilant"],["en un clin d'œil","très vite, en un instant"],["sauter aux yeux","être évident, se voir tout de suite"]];
 const PERS=[["je","j'",0],["tu","tu",1],["il","il",2],["elle","elle",2],["on","on",2],["nous","nous",3],["vous","vous",4],["ils","ils",5],["elles","elles",5]];
 const subj=(v,p)=>p[0]==="je"?(v==="avoir"?"j'":"je "):p[1]+" ";const swatch=c=>`<span style="display:inline-block;width:56px;height:56px;border-radius:12px;border:3px solid #0B2A4A;background:${c};vertical-align:middle"></span>`;
 
@@ -187,6 +244,9 @@ const BADGES=[
 ["chef","📋","Super consigne","Réussir le niveau 3 du chef a dit",()=>((S.games||{}).consignes||{best:0}).best>=3],
 ["chas","🔍","Œil de lynx","Réussir le niveau 3 de la grande chasse",()=>((S.games||{}).chasse||{best:0}).best>=3],
 ["nbs","🧮","Nombres secrets","Retenir 6 chiffres d'affilée",()=>((S.games||{}).nombres||{best:0}).best>=6],
+["f2","🛸","Roi du futur","Maîtriser le futur des verbes irréguliers",()=>topicMastered("futur2")],
+["corps","🧍","Expert du corps","Maîtriser l'orthographe du corps humain",()=>topicMastered("corps")],
+["portrait","🧑‍🎨","Portraitiste","Maîtriser les mots pour décrire une personne",()=>topicMastered("portrait")],
 ["roit","👑","Roi des tables","Réussir (90 %) les 8 évaluations « une table à la fois » de niveau 1",()=>lv1("tablesUne").every(x=>okTest(x.id))],
 ["duel1","🤖","Vainqueur de Robo","Gagner un duel contre Robo",()=>duelTotal()>=1],
 ["duel5","🏆","Roi des duels","Gagner 5 duels contre Robo",()=>duelTotal()>=5],

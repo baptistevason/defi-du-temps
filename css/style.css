@@ -1,5 +1,5 @@
 :root{--bg:#EAF6FD;--ink:#0B2A4A;--muted:#4A6078;--card:#fff;--line:#CDE7F6;
---jours:#1D5FD1;--mois:#C2570C;--annee:#1E8449;--romains:#7B3FC4;--final:#C0392B;--alphabet:#0E7490;--phrases:#B4236B;--nombres:#B45309;--tables:#4338CA;--animaux:#047857;--futur:#A21CAF;--ok:#1E8449;--ko:#C0392B}
+--jours:#1D5FD1;--mois:#C2570C;--annee:#1E8449;--romains:#7B3FC4;--final:#C0392B;--alphabet:#0E7490;--phrases:#B4236B;--nombres:#B45309;--tables:#4338CA;--animaux:#047857;--futur:#A21CAF;--futur2:#6D28D9;--corps:#0369A1;--portrait:#9D174D;--ok:#1E8449;--ko:#C0392B}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#EAF6FD}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.55}

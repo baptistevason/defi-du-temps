@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leçon : le futur des verbes irréguliers – Le Défi du Temps</title>
+<link rel="stylesheet" href="css/style.css?v=20261202a">
+</head>
+<body>
+<div class="wrap">
+<div id="shell"></div>
+<main id="main">
+ <span class="sec">Partie 1 · Leçon</span>
+ <h1 style="color:var(--futur2)">🛸 Le futur : les verbes irréguliers</h1>
+
+ <h2>1. Je découvre</h2>
+ <p>Je sais déjà conjuguer <b>être</b>, <b>avoir</b> et <b>faire</b> au futur. Voici <b>8 verbes</b> très utiles : <b>faire, aller, dire, venir, pouvoir, voir, vouloir, prendre</b>. Ils sont <u>irréguliers</u> : le début du mot (le radical) change, mais les <b>terminaisons</b> restent les mêmes. Touche une forme pour l'écouter 🔊</p>
+ <p class="hint">Les couleurs : <b>radical</b> (le début du mot) · <b style="color:#1E8449">r = marque du futur</b> · <b style="color:#C0392B">marque de personne</b>.</p>
+ <div id="vcards"></div>
+
+ <h2>2. Mes astuces</h2>
+ <div class="tip"><b class="t">🎯 La formule du futur :</b> <span class="k">radical</span> + <span class="k" style="color:#1E8449">r</span> + <span class="k" style="color:#C0392B">-ai · -as · -a · -ons · -ez · -ont</span>. Exemple : <b>ver</b> + <b style="color:#1E8449">r</b> + <b style="color:#C0392B">ai</b> = <b>verrai</b> ; <b>voud</b> + <b style="color:#1E8449">r</b> + <b style="color:#C0392B">ons</b> = <b>voudrons</b>.</div>
+ <div class="tip"><b class="t">👂 On entend toujours « r » :</b> juste avant la terminaison, au futur, on entend le son <b>[r]</b> : je fe<b>r</b>ai, tu i<b>r</b>as, il di<b>r</b>a, nous viend<b>r</b>ons.</div>
+ <div class="tip"><b class="t">🔑 Les radicaux à retenir :</b>
+  <span class="k">faire → fe-</span> · <span class="k">aller → i-</span> · <span class="k">dire → di-</span> · <span class="k">venir → viend-</span> · <span class="k">pouvoir → pour-</span> · <span class="k">voir → ver-</span> · <span class="k">vouloir → voud-</span> · <span class="k">prendre → prend-</span></div>
+ <div class="tip"><b class="t">⚠️ Les pièges :</b> <b>voir</b> et <b>pouvoir</b> s'écrivent avec <b>deux r</b> (je ve<b>rr</b>ai, je pou<b>rr</b>ai). <b>Venir</b>, <b>vouloir</b> et <b>prendre</b> gardent un <b>d</b> (je vien<b>d</b>rai, je vou<b>d</b>rai, je pren<b>d</b>rai). Et on n'écrit jamais « je faiserai » ni « j'allerai » !</div>
+ <div class="tip"><b class="t">✍️ Les pluriels :</b> « ils / elles » finit toujours par <b>-ont</b> : ils fer<b>ont</b>, elles vien<b>dront</b>. Exemple : <i>Après l'école, je <b>prendrai</b> le bus.</i></div>
+
+ <div class="card" style="margin-top:14px">
+  <h3>🛠️ Le conjugueur magique</h3>
+  <p>Choisis un verbe et une personne : <b>Demain…</b></p>
+  <div class="row"><select id="sv" aria-label="Verbe"></select> <select id="sp" aria-label="Personne"></select></div>
+  <div class="conv" id="cj" style="color:var(--futur2);font-size:1.8rem"></div>
+  <p style="text-align:center"><button class="btn" id="cs">🔊 Écouter</button></p>
+ </div>
+
+ <h2>3. Je m'entraîne à écrire <span class="hint">(sans note)</span></h2>
+ <p>Méthode <b>Regarde – Cache – Écris – Vérifie</b>. Choisis un verbe :</p>
+ <div id="ccs"></div>
+
+ <div class="retiens"><h3>✅ Je retiens</h3><ul>
+  <li>Au futur, ces verbes ont un <b>radical</b> spécial : <b>fe-, i-, di-, viend-, pour-, ver-, voud-, prend-</b>.</li>
+  <li>On ajoute <b>r</b> + la terminaison : <b>-ai, -as, -a, -ons, -ez, -ont</b>.</li>
+  <li><b>voir</b> et <b>pouvoir</b> : deux <b>r</b> (verrai, pourrai).</li>
+  <li><b>venir</b>, <b>vouloir</b>, <b>prendre</b> : un <b>d</b> (viendrai, voudrai, prendrai).</li>
+  <li>Je pense au futur quand je lis : <b>demain, bientôt, plus tard, la semaine prochaine</b>.</li></ul></div>
+
+ <h2>4. Je vérifie que j'ai compris <span class="hint">(touche la question)</span></h2>
+ <div class="qa"><button aria-expanded="false">Demain, nous ___ (voir) un film. Quelle forme ?</button><div class="ans" hidden>Nous verrons (deux r).</div></div>
+ <div class="qa"><button aria-expanded="false">Samedi, tu ___ (venir) chez moi. Quelle forme ?</button><div class="ans" hidden>Tu viendras (avec un d).</div></div>
+ <div class="qa"><button aria-expanded="false">Plus tard, ils ___ (pouvoir) jouer dehors. Quelle forme ?</button><div class="ans" hidden>Ils pourront (deux r, et -ont).</div></div>
+ <div class="qa"><button aria-expanded="false">« Je voudrai un gâteau » : de quel verbe vient cette forme ?</button><div class="ans" hidden>Du verbe vouloir.</div></div>
+
+ <div class="card" style="margin-top:22px;text-align:center"><h3>Tu te sens prêt ?</h3><a class="btn big" href="evaluations.html#futur2">📝 Passer l'évaluation du futur irrégulier</a></div>
+ <p class="row" style="margin-top:14px"><a class="btn alt" href="lecon-futur.html">← Être, avoir, faire</a><a class="btn blue" href="lecons.html">Toutes les leçons →</a></p>
+</main>
+<footer>Le Défi du Temps · soutien scolaire CE2</footer>
+</div>
+<script src="js/common.js?v=20261202a"></script>
+<script>
+shell("lecons","Les verbes irréguliers n'ont plus de secret pour toi !");
+const GR=[["faire","aller","dire"],["venir","pouvoir","voir"],["vouloir","prendre"]];
+const VC={faire:"#1D5FD1",aller:"#C2570C",dire:"#1E8449",venir:"#7B3FC4",pouvoir:"#0E7490",voir:"#B4236B",vouloir:"#4338CA",prendre:"#047857"};
+const END=["ai","as","a","ons","ez","ont"];
+function parts(f,i){const e=END[i],b=f.slice(0,f.length-e.length);return b.endsWith("r")?`${b.slice(0,-1)}<span style="color:#1E8449">r</span><span style="color:#C0392B">${e}</span>`:`${b}<span style="color:#C0392B">${e}</span>`}
+const pronoun=(F,i)=>i===0?(/^[aeiouy]/.test(F.f[0])?"j'":"je "):["","tu ","il / elle / on ","nous ","vous ","ils / elles "][i];
+const sayF=(F,i)=>(i===0?(/^[aeiouy]/.test(F.f[0])?"j'":"je "):["","tu ","il ","nous ","vous ","ils "][i])+F.f[i];
+$("#vcards").innerHTML=GR.map(g=>`<div class="agrid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:12px 0">${g.map(v=>{const F=FUT2[v];
+ const rows=[0,1,2,3,4,5].map(i=>`<tr><td>${pronoun(F,i)}${F.p[i]}</td><td><button class="chip" style="background:#fff;color:var(--ink);border:3px solid ${VC[v]};min-height:44px" data-speak="${sayF(F,i)}">🔊 ${pronoun(F,i)}<b>${parts(F.f[i],i)}</b></button></td></tr>`).join("");
+ return `<div class="card" style="margin:0;border-top:12px solid ${VC[v]}"><h3 style="margin-top:0;color:${VC[v]}">« ${F.inf} »</h3><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Présent</th><th style="text-align:left">Futur</th></tr>${rows}</table></div>`}).join("")}</div>`).join("");
+$("#sv").innerHTML=Object.keys(FUT2).map(v=>`<option value="${v}">${FUT2[v].inf}</option>`).join("");
+$("#sp").innerHTML=PERS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+$("#sp").value=5;
+function cj(){const v=$("#sv").value,p=PERS[+$("#sp").value],F=FUT2[v];const t="Demain, "+subj2(F,p)+F.f[p[2]]+" "+F.ctx+".";$("#cj").textContent=t;return t}
+$("#sv").onchange=$("#sp").onchange=cj;cj();$("#cs").onclick=()=>speak(cj());
+$("#ccs").innerHTML=Object.keys(FUT2).map(v=>{const F=FUT2[v];const w=F.f.map((f,i)=>(i===0&&/^[aeiouy]/.test(f)?"j'":i===0?"je ":["","tu ","il ","nous ","vous ","ils "][i])+f).join(";");
+ return `<details style="margin:8px 0"><summary class="btn alt" style="display:inline-block;cursor:pointer">✏️ ${F.inf}</summary><div class="cc" data-sep=";" data-words="${w}" style="margin-top:8px"></div></details>`}).join("");
+</script>
+</body>
+</html>
